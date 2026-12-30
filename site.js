@@ -70,6 +70,44 @@
   };
   window.refreshCreativeReveal();
 
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer && !reducedMotion) {
+    const interactiveCards = document.querySelectorAll(
+      ".cu-space-card, .cu-featured-card, .cu-catalog-card, .cu-button, .cu-nav-admin"
+    );
+    interactiveCards.forEach(card => {
+      let frame = 0;
+      let latestX = 50;
+      let latestY = 50;
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        latestX = ((event.clientX - rect.left) / rect.width) * 100;
+        latestY = ((event.clientY - rect.top) / rect.height) * 100;
+        if (frame) return;
+        frame = window.requestAnimationFrame(() => {
+          card.style.setProperty("--cu-spot-x", latestX.toFixed(1) + "%");
+          card.style.setProperty("--cu-spot-y", latestY.toFixed(1) + "%");
+          if (card.matches(".cu-space-card, .cu-featured-card, .cu-catalog-card")) {
+            const tiltX = ((latestX - 50) / 50) * 1.8;
+            const tiltY = ((50 - latestY) / 50) * 1.8;
+            card.style.setProperty("--cu-tilt-x", tiltX.toFixed(2) + "deg");
+            card.style.setProperty("--cu-tilt-y", tiltY.toFixed(2) + "deg");
+          }
+          frame = 0;
+        });
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        card.style.setProperty("--cu-spot-x", "50%");
+        card.style.setProperty("--cu-spot-y", "50%");
+        card.style.setProperty("--cu-tilt-x", "0deg");
+        card.style.setProperty("--cu-tilt-y", "0deg");
+      });
+    });
+  }
+
   if (!reducedMotion) {
     document.addEventListener("visibilitychange", () => {
       document.documentElement.classList.toggle("cu-tab-hidden", document.hidden);
