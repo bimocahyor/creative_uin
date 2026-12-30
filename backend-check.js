@@ -91,7 +91,7 @@ async function runChecks() {
     const timeoutId = setTimeout(() => controller.abort(), 10000);
     let response;
     try {
-      response = await fetch(CONFIG.url.replace(/\\/$/, "") + "/auth/v1/health", {
+      response = await fetch((CONFIG.url.endsWith("/") ? CONFIG.url.slice(0, -1) : CONFIG.url) + "/auth/v1/health", {
         method: "GET",
         headers: { apikey: CONFIG.publishableKey },
         signal: controller.signal
@@ -160,10 +160,10 @@ async function runChecks() {
   renderRows(latestResults);
   const failed = [authHealthOutcome, ...outcomes].filter(row => row.status === "error").length;
   if (failed === 0) {
-    overallTitle.textContent = "Koneksi database berhasil";
+    overallTitle.textContent = "Koneksi layanan berhasil";
     overallDescription.textContent = "Semua tabel publik dapat dibaca. Berikutnya uji login pada portal admin.";
   } else {
-    overallTitle.textContent = failed + " pemeriksaan tabel gagal";
+    overallTitle.textContent = failed + " pemeriksaan gagal";
     overallDescription.textContent = authHealthOutcome.status === "error"
       ? "Layanan Auth belum dapat dipastikan. Gunakan hasil pemeriksaan Auth / GoTrue untuk menentukan langkah perbaikan."
       : "Periksa nama tabel, grant SELECT, kebijakan RLS, serta konfigurasi Supabase.";
