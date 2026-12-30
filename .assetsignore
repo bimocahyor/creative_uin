@@ -1,0 +1,5 @@
+# Do not publish repository documentation or database source files as website assets.
+.assetsignore
+wrangler.jsonc
+README.md
+supabase/
