@@ -154,16 +154,44 @@ function showDashboard() {
 }
 
 async function verifyAndEnter(user) {
-  const { data, error } = await state.supabase
-    .from("staff_roles")
-    .select("role")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  setLoginMessage("Login berhasil. Memeriksa hak akses pengelola…");
 
-  if (error) throw error;
+  let data;
+  let error;
+  try {
+    const result = await state.supabase
+      .from("staff_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    data = result.data;
+    error = result.error;
+  } catch (requestError) {
+    const detail = requestError?.message || "Permintaan tidak dapat diselesaikan.";
+    throw new Error(
+      "Autentikasi berhasil, tetapi browser gagal memeriksa peran akun pada tabel staff_roles. " +
+      "Periksa koneksi database atau kebijakan akses. Detail: " + detail
+    );
+  }
+
+  if (error) {
+    throw new Error(
+      "Autentikasi berhasil, tetapi pemeriksaan peran pada tabel staff_roles ditolak. " +
+      "Periksa grant SELECT dan kebijakan RLS untuk akun authenticated. Detail: " +
+      (error.message || "Kesalahan database tidak diketahui.")
+    );
+  }
+
   if (!data || !data.role) {
-    await state.supabase.auth.signOut();
-    throw new Error("Akun ini belum diberi peran pengelola. Minta super admin menetapkan peran melalui SQL Editor.");
+    try {
+      await state.supabase.auth.signOut();
+    } catch (signOutError) {
+      console.warn("CREATIVE UIN sign-out after missing role:", signOutError);
+    }
+    throw new Error(
+      "Email dan kata sandi benar, tetapi akun ini belum memiliki peran pengelola pada public.staff_roles. " +
+      "Tambahkan peran super_admin melalui Supabase SQL Editor."
+    );
   }
 
   state.user = user;
@@ -504,13 +532,17 @@ loginForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (!state.supabase) return;
   loginButton.disabled = true;
-  setLoginMessage("Memeriksa akun…");
+  setLoginMessage("Mengautentikasi akun…");
 
+  let stage = "AUTH";
   try {
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
     const { data, error } = await state.supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
+    if (!data?.user) throw new Error("Supabase tidak mengembalikan identitas pengguna setelah login.");
+
+    stage = "ROLE_CHECK";
     await verifyAndEnter(data.user);
     setLoginMessage("");
   } catch (error) {
@@ -519,9 +551,16 @@ loginForm.addEventListener("submit", async event => {
       (error?.status === 0 && /fetch|network/i.test(message)) ||
       (error instanceof TypeError && /fetch|network/i.test(message));
 
-    setLoginMessage(isNetworkFailure
-      ? "Browser tidak menerima respons dari layanan Auth Supabase. Buka backend-check.html dan periksa baris Layanan autentikasi (Auth / GoTrue)."
-      : (message || "Login gagal. Periksa email dan kata sandi."));
+    if (stage === "ROLE_CHECK") {
+      setLoginMessage(message || "Login berhasil, tetapi pemeriksaan hak akses akun gagal.");
+    } else if (isNetworkFailure) {
+      setLoginMessage(
+        "Browser tidak dapat menyelesaikan permintaan login ke Supabase Auth. " +
+        "Periksa koneksi, pemblokir browser, dan hasil diagnostik Auth / GoTrue."
+      );
+    } else {
+      setLoginMessage(message || "Login gagal. Periksa email, kata sandi, dan status konfirmasi email.");
+    }
   } finally {
     loginButton.disabled = false;
   }
