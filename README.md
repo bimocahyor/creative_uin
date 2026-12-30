@@ -75,7 +75,7 @@ Buka `index.html` di browser, atau jalankan server statis lokal dari folder proy
 3. Pilih branch `main`.
 4. Framework preset: **None**.
 5. Build command: kosongkan.
-6. Build output directory: `/` atau folder root proyek sesuai pilihan yang tersedia di dashboard.
+6. Build output directory: `.` sebagai direktori output.
 7. Deploy. Setelah selesai, situs mendapat alamat `*.pages.dev`.
 
 ## Menyiapkan Supabase
