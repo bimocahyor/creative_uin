@@ -482,7 +482,6 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
   box-shadow:var(--cu-shadow-hover),0 0 28px rgba(201,169,111,.11);
   border-color:rgba(201,169,111,.62);
 }
-.cu-space-card>* ,.cu-featured-card>* ,.cu-catalog-card>*{position:relative}
 .cu-space-card .cu-space-art,.cu-featured-card .cu-featured-art,.cu-catalog-card .cu-catalog-art{
   transition:filter .7s var(--cu-ease-out),transform .9s var(--cu-ease-out);
 }
