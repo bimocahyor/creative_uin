@@ -153,6 +153,11 @@ create table if not exists public.publication_submissions (
   updated_at timestamptz not null default now()
 );
 
+-- Additional discovery metadata for books: searchable topics and related courses.
+alter table public.books
+  add column if not exists related_courses text[] not null default '{}',
+  add column if not exists keywords text[] not null default '{}';
+
 create index if not exists books_status_year_idx on public.books(status, published_year desc);
 create index if not exists books_program_idx on public.books(program);
 create index if not exists journals_status_name_idx on public.journals(status, name);
@@ -326,7 +331,11 @@ using (
 -- select id, 'super_admin' from auth.users where email = 'ADMIN_EMAIL';
 
 
--- Explicit API grants. Row Level Security above remains the authorization layer.
+-- Explicit least-privilege API grants. RLS policies are the row authorization layer.
+revoke all on public.books, public.journals, public.journal_articles,
+  public.merchandise, public.announcements, public.staff_roles,
+  public.publication_submissions from anon, authenticated;
+
 grant usage on schema public to anon, authenticated;
 
 grant select on public.books, public.journals, public.journal_articles,
@@ -339,5 +348,8 @@ grant select, insert, update, delete on public.books, public.journals,
 grant select on public.staff_roles to authenticated;
 
 grant select, insert, update on public.publication_submissions to authenticated;
+
+revoke all on function public.has_staff_role(text[]) from public, anon;
+grant execute on function public.has_staff_role(text[]) to authenticated;
 
 grant all privileges on all tables in schema public to service_role;
