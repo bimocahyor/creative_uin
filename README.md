@@ -23,6 +23,7 @@ Repository ini berisi **website katalog multi-halaman**, portal pengelola, serta
     ├── journals.html
     ├── merchandise.html
     ├── styles.css
+    ├── app.js (prototipe katalog lama, tidak dipakai halaman publik baru)
     ├── creative.css
     ├── site.js
     ├── home.js
