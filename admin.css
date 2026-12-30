@@ -304,3 +304,10 @@ a { color: inherit; }
   .diagnostic-panel{padding:15px 12px}
 }
 
+
+/* Final contrast pass for compact admin labels. */
+.admin-brand small{color:#65717d}
+.login-intro h1 em{color:#876b3f}
+.diag-result{color:#6a6256}
+.diag-result.success{color:#356948}
+.diag-result.error{color:#923d36}
