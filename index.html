@@ -4,122 +4,189 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d2c">
-  <meta name="description" content="Pusat literasi, publikasi akademik, dan produk kreatif FISIP UIN Sunan Gunung Djati Bandung.">
-  <title>CREATIVE UIN — Literasi, Publikasi & Produk Kreatif</title>
+  <meta name="description" content="CREATIVE UIN — ruang literasi, publikasi akademik, dan produk kreatif FISIP UIN Sunan Gunung Djati Bandung.">
+  <title>CREATIVE UIN — Ruang Karya dan Pengetahuan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="creative.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="supabase-config.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="home.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Lewati ke konten</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#" aria-label="CREATIVE UIN, beranda">
-        <span class="brand-mark">C<span>U</span></span>
-        <span class="brand-copy"><strong>CREATIVE UIN</strong><small>FISIP · UIN Sunan Gunung Djati Bandung</small></span>
+<body class="cu-body">
+  <div class="cu-loader" id="pageLoader" aria-label="Memuat CREATIVE UIN">
+    <div class="cu-loader-mark">C<span>U</span></div>
+    <div class="cu-loader-orbit"></div>
+    <span class="cu-loader-word">CREATIVE UIN</span>
+    <span class="cu-loader-caption">RUANG KARYA & PENGETAHUAN</span>
+  </div>
+  <div class="cu-scroll-progress" id="scrollProgress"></div>
+  <a class="cu-skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="cu-header">
+    <div class="cu-header-inner">
+      <a class="cu-brand" href="index.html" aria-label="CREATIVE UIN, beranda">
+        <span class="cu-brand-mark">C<span>U</span></span>
+        <span class="cu-brand-copy"><strong>CREATIVE UIN</strong><small>FISIP · UIN SUNAN GUNUNG DJATI</small></span>
       </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
+      <button class="cu-menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
-        <a href="#koleksi">Koleksi</a>
-        <a href="#tentang">Tentang</a>
-        <a href="#kontribusi">Kontribusi</a>
-        <a class="nav-cta" href="#koleksi">Jelajahi katalog <span aria-hidden="true">↗</span></a>
+      <nav class="cu-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="index.html" data-page="home" aria-current="page">Beranda</a>
+        <a href="books.html" data-page="books">Toko Buku</a>
+        <a href="journals.html" data-page="journals">Jurnal</a>
+        <a href="merchandise.html" data-page="merchandise">Merchandise</a>
+        <a href="index.html#tentang">Tentang Kami</a>
+        <a href="index.html#kontribusi">Kontribusi</a>
+        <a class="cu-nav-admin" href="admin.html">Portal Pengelola <span>↗</span></a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="hero-grain"></div>
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <div class="eyebrow light"><span class="eyebrow-line"></span> RUANG KARYA & PENGETAHUAN</div>
-          <h1>Gagasan tumbuh.<br><em>Karya menemukan</em><br>pembacanya.</h1>
-          <p>Temukan buku karya dosen, publikasi ilmiah, dan produk kreatif dari lingkungan FISIP UIN Sunan Gunung Djati Bandung.</p>
-          <div class="hero-actions">
-            <a class="button button-gold" href="#koleksi">Jelajahi koleksi <span aria-hidden="true">↗</span></a>
-            <a class="text-link light-link" href="#tentang">Kenali platform <span aria-hidden="true">→</span></a>
+    <section class="cu-hero">
+      <div class="cu-hero-grain"></div>
+      <div class="cu-hero-orb cu-orb-one"></div>
+      <div class="cu-hero-orb cu-orb-two"></div>
+      <div class="cu-hero-inner">
+        <div class="cu-hero-copy cu-reveal">
+          <div class="cu-eyebrow"><span></span> RUANG KARYA & PENGETAHUAN</div>
+          <div class="cu-hero-kicker">FISIP · UIN SUNAN GUNUNG DJATI BANDUNG</div>
+          <h1>Temukan gagasan.<br><em>Jelajahi karya.</em><br>Mulai dari sini.</h1>
+          <p>Ruang digital untuk menemukan buku karya dosen, membaca jejak publikasi ilmiah, dan mengenal produk kreatif dari lingkungan FISIP.</p>
+          <div class="cu-hero-actions">
+            <a class="cu-button cu-button-gold" href="books.html">Jelajahi toko buku <span>↗</span></a>
+            <a class="cu-text-link cu-text-light" href="#ruang-karya">Kenali ruang kami <span>↓</span></a>
           </div>
-          <div class="hero-note"><span class="status-dot"></span> Satu ruang untuk literasi, publikasi, dan kreativitas.</div>
+          <div class="cu-hero-trust"><span class="cu-live-dot"></span> Karya terkurasi · Informasi terverifikasi · Akses terbuka</div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
-          <div class="art-book book-back"><span>FISIP</span><b>IDEAS<br>IN MOTION</b></div>
-          <div class="art-book book-front"><small>RUANG KARYA</small><b>THE<br>POWER OF<br>KNOWLEDGE</b><span>CREATIVE UIN · 01</span></div>
-          <div class="art-caption">KNOWLEDGE<br>SHOULD MOVE.</div>
-        </div>
-      </div>
-      <div class="hero-bottom"><span>01 / LITERASI</span><span>02 / PUBLIKASI</span><span>03 / KREATIVITAS</span></div>
-    </section>
-
-    <section class="intro-strip" id="tentang">
-      <div class="intro-lead"><span class="section-index">01 — TENTANG PLATFORM</span><h2>Lebih dekat dengan<br><em>karya akademik.</em></h2></div>
-      <p>CREATIVE UIN dirancang sebagai ruang temu antara pengetahuan dan pembacanya. Mahasiswa dapat menemukan referensi, mengenal karya dosen, serta mengakses produk kreatif dalam satu tempat.</p>
-      <div class="intro-stamp"><span>FISIP</span><small>UIN BANDUNG</small></div>
-    </section>
-
-    <section class="catalog-section" id="koleksi">
-      <div class="section-heading">
-        <div><span class="section-index">02 — JELAJAHI</span><h2>Temukan yang<br><em>sedang kamu cari.</em></h2></div>
-        <p>Dari gagasan dalam buku hingga karya ilmiah, semua dimulai dari rasa ingin tahu.</p>
-      </div>
-
-      <div class="catalog-toolbar">
-        <div class="collection-tabs" role="tablist" aria-label="Jenis koleksi">
-          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="books">Buku dosen <span class="tab-count">04</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="journals">Jurnal <span class="tab-count">03</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="merch">Merchandise <span class="tab-count">04</span></button>
-        </div>
-        <div class="search-wrap">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-          <input id="searchInput" type="search" autocomplete="off" placeholder="Cari judul, penulis, atau topik..." aria-label="Cari koleksi">
-          <kbd>/</kbd>
+        <div class="cu-hero-stage cu-reveal" aria-label="Ilustrasi buku dan karya akademik">
+          <div class="cu-stage-halo"></div>
+          <div class="cu-stage-orbit cu-stage-orbit-a"></div>
+          <div class="cu-stage-orbit cu-stage-orbit-b"></div>
+          <div class="cu-stage-spark cu-spark-a"></div>
+          <div class="cu-stage-spark cu-spark-b"></div>
+          <div class="cu-stage-book cu-stage-book-back">
+            <small>FISIP / UIN BANDUNG</small>
+            <strong>IDEAS<br>IN MOTION</strong>
+            <span>RUANG PUBLIKASI</span>
+          </div>
+          <div class="cu-stage-book cu-stage-book-front">
+            <small>CREATIVE UIN · VOL. 01</small>
+            <strong>THE ART<br>OF THINKING<br>FORWARD.</strong>
+            <span>KNOWLEDGE THAT CONNECTS</span>
+          </div>
+          <div class="cu-stage-float cu-float-top">01 <small>LITERASI</small></div>
+          <div class="cu-stage-float cu-float-bottom">IDEAS<br>IN MOTION</div>
+          <div class="cu-stage-shadow"></div>
         </div>
       </div>
+      <div class="cu-hero-footer">
+        <span>01 / LITERASI</span><span>02 / PUBLIKASI</span><span>03 / KREATIVITAS</span>
+        <span class="cu-hero-scroll">SCROLL TO DISCOVER ↓</span>
+      </div>
+    </section>
 
-      <div class="filter-row">
-        <div class="filter-label">JELAJAHI BERDASARKAN</div>
-        <div class="filter-chips" id="filterChips" aria-label="Filter koleksi">
-          <button type="button" class="filter-chip active" data-filter="Semua">Semua</button>
-          <button type="button" class="filter-chip" data-filter="Sosiologi">Sosiologi</button>
-          <button type="button" class="filter-chip" data-filter="Ilmu Politik">Ilmu Politik</button>
-          <button type="button" class="filter-chip" data-filter="Administrasi Publik">Administrasi Publik</button>
-          <button type="button" class="filter-chip" data-filter="Komunikasi">Komunikasi</button>
+    <div class="cu-marquee" aria-label="Literasi, publikasi, kreativitas">
+      <div class="cu-marquee-track">
+        <span>READ WITH PURPOSE</span><i>✳</i><span>THINK BEYOND</span><i>✳</i><span>CREATE SOMETHING MEANINGFUL</span><i>✳</i><span>READ WITH PURPOSE</span><i>✳</i><span>THINK BEYOND</span><i>✳</i><span>CREATE SOMETHING MEANINGFUL</span><i>✳</i>
+      </div>
+    </div>
+
+    <section class="cu-section cu-intro" id="tentang">
+      <div class="cu-section-side cu-reveal">
+        <span class="cu-section-number">01 — TENTANG KAMI</span>
+        <div class="cu-side-orbit"><span>CU</span></div>
+      </div>
+      <div class="cu-intro-copy cu-reveal">
+        <span class="cu-eyebrow cu-eyebrow-dark">A HOME FOR IDEAS</span>
+        <h2>Pengetahuan punya<br>banyak <em>cara untuk hidup.</em></h2>
+        <p>CREATIVE UIN mempertemukan karya akademik, penulis, mahasiswa, dan komunitas dalam satu ekosistem. Di sini, buku mudah ditemukan, jurnal lebih dekat dijangkau, dan kreativitas memperoleh ruang.</p>
+        <a class="cu-text-link cu-text-dark" href="#ruang-karya">Temukan ruangnya <span>↘</span></a>
+      </div>
+      <div class="cu-intro-note cu-reveal">
+        <span class="cu-note-mark">“</span>
+        <p>Gagasan yang baik layak ditemukan, dibaca, dan dibagikan.</p>
+        <small>CREATIVE UIN / OUR BELIEF</small>
+      </div>
+    </section>
+
+    <section class="cu-section cu-spaces" id="ruang-karya">
+      <div class="cu-section-heading cu-reveal">
+        <div><span class="cu-section-number">02 — JELAJAHI RUANG</span><h2>Tiga ruang.<br><em>Satu ekosistem.</em></h2></div>
+        <p>Setiap karya punya rumahnya sendiri. Masuk ke ruang yang ingin kamu jelajahi.</p>
+      </div>
+      <div class="cu-space-grid">
+        <a class="cu-space-card cu-space-books cu-reveal" href="books.html">
+          <div class="cu-space-top"><span>01 / LITERASI</span><span class="cu-round-arrow">↗</span></div>
+          <div class="cu-space-art cu-books-art" aria-hidden="true"><span class="cu-mini-book mini-book-a">SOCIAL<br>THOUGHT</span><span class="cu-mini-book mini-book-b">PUBLIC<br>IDEAS</span><span class="cu-book-glint"></span></div>
+          <div class="cu-space-bottom"><div><small>ACADEMIC BOOKSTORE</small><h3>Toko Buku</h3><p>Karya dosen dan referensi pilihan untuk memperluas wawasan.</p></div><span class="cu-space-enter">Jelajahi <b>→</b></span></div>
+        </a>
+        <a class="cu-space-card cu-space-journals cu-reveal" href="journals.html">
+          <div class="cu-space-top"><span>02 / PUBLIKASI</span><span class="cu-round-arrow">↗</span></div>
+          <div class="cu-space-art cu-journal-art" aria-hidden="true"><div class="cu-journal-sheet"><small>JOURNAL / RESEARCH</small><strong>THE<br>SOCIAL<br>REVIEW</strong><i></i><span>VOL. 01 · 2026</span></div><div class="cu-journal-ring"></div></div>
+          <div class="cu-space-bottom"><div><small>ACADEMIC JOURNALS</small><h3>Direktori Jurnal</h3><p>Jelajahi jurnal, artikel ilmiah, dan sumber publikasi.</p></div><span class="cu-space-enter">Jelajahi <b>→</b></span></div>
+        </a>
+        <a class="cu-space-card cu-space-merch cu-reveal" href="merchandise.html">
+          <div class="cu-space-top"><span>03 / KREATIVITAS</span><span class="cu-round-arrow">↗</span></div>
+          <div class="cu-space-art cu-merch-art" aria-hidden="true"><div class="cu-tote"><span>CU</span><small>MAKE<br>IDEAS<br>MATTER</small></div><div class="cu-tote-shadow"></div><div class="cu-merch-star">✳</div></div>
+          <div class="cu-space-bottom"><div><small>CREATIVE GOODS</small><h3>Merchandise</h3><p>Produk kreatif dan identitas yang tumbuh dari lingkungan kampus.</p></div><span class="cu-space-enter">Jelajahi <b>→</b></span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="cu-featured-section">
+      <div class="cu-featured-inner">
+        <div class="cu-section-heading cu-reveal">
+          <div><span class="cu-section-number">03 — PILIHAN KARYA</span><h2>Gagasan yang layak<br><em>untuk ditemukan.</em></h2></div>
+          <a href="books.html" class="cu-text-link cu-text-dark">Lihat semua buku <span>↗</span></a>
+        </div>
+        <div class="cu-featured-grid" id="homeBookHighlights" aria-live="polite">
+          <div class="cu-home-skeleton"></div><div class="cu-home-skeleton"></div><div class="cu-home-skeleton"></div><div class="cu-home-skeleton"></div>
+        </div>
+        <p class="cu-data-note" id="homeCatalogNote">Menghubungkan katalog publik…</p>
+      </div>
+    </section>
+
+    <section class="cu-process-section" id="kontribusi">
+      <div class="cu-process-inner">
+        <div class="cu-process-heading cu-reveal">
+          <span class="cu-section-number">04 — DARI KARYA MENJADI AKSES</span>
+          <h2>Ruang yang tumbuh<br>karena <em>kolaborasi.</em></h2>
+          <p>Setiap karya yang hadir perlu melalui proses pencatatan, pemeriksaan, dan persetujuan. Dengan begitu, pengunjung mendapatkan informasi yang dapat dipercaya.</p>
+        </div>
+        <div class="cu-process-list">
+          <article class="cu-process-step cu-reveal"><span>01</span><div><h3>Kontribusi karya</h3><p>Penulis atau pengelola menyampaikan informasi karya dan materi pendukung.</p></div><i>↗</i></article>
+          <article class="cu-process-step cu-reveal"><span>02</span><div><h3>Verifikasi informasi</h3><p>Tim memeriksa identitas, metadata, hak publikasi, serta kelengkapan materi.</p></div><i>⌕</i></article>
+          <article class="cu-process-step cu-reveal"><span>03</span><div><h3>Kurasi dan publikasi</h3><p>Karya yang disetujui dimasukkan ke katalog sesuai kategori dan kebutuhannya.</p></div><i>✳</i></article>
+          <article class="cu-process-step cu-reveal"><span>04</span><div><h3>Diakses pembaca</h3><p>Mahasiswa dan masyarakat dapat menemukan informasi serta tautan sumber resminya.</p></div><i>→</i></article>
         </div>
       </div>
-      <div class="results-line"><span id="resultsLabel">KOLEKSI PILIHAN</span><span id="resultsCount" aria-live="polite">04 ITEM</span></div>
-      <div class="collection-grid" id="collectionGrid" aria-live="polite"></div>
-      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>Belum ada koleksi yang cocok.</h3><p>Coba kata kunci atau kategori yang berbeda.</p><button type="button" class="text-link" id="resetSearch">Hapus pencarian →</button></div>
-      <div class="catalog-foot"><span>MENAMPILKAN KATALOG</span><span class="foot-rule"></span><span>RUANG PENGETAHUAN FISIP</span></div>
     </section>
 
-    <section class="feature-band">
-      <div class="feature-number">03</div>
-      <div class="feature-copy"><span class="section-index light-index">REKOMENDASI AKADEMIK</span><h2>Referensi yang tepat<br>membuka <em>perspektif baru.</em></h2><p>Kelak, temukan buku berdasarkan mata kuliah, program studi, dan bidang kajian. Katalog ini akan berkembang menjadi teman perjalanan akademik mahasiswa.</p><a href="#kontribusi" class="text-link light-link">Ikut mengembangkan koleksi <span aria-hidden="true">→</span></a></div>
-      <div class="feature-side"><div class="quote-mark">“</div><p>Pengetahuan menjadi lebih bermakna ketika dapat diakses dan dibagikan.</p><span>CREATIVE UIN / MANIFESTO</span></div>
-    </section>
-
-    <section class="contribute-section" id="kontribusi">
-      <div class="contribute-top"><span class="section-index">04 — KOLABORASI</span><span class="contribute-tag">OPEN FOR IDEAS</span></div>
-      <div class="contribute-body"><h2>Punya karya untuk<br>dibagikan?</h2><div><p>Dosen, pengelola jurnal, dan komunitas mahasiswa dapat berkontribusi menghadirkan karya serta publikasi di platform ini. Setiap materi akan melalui proses verifikasi sebelum ditampilkan.</p><span class="button button-dark" aria-disabled="true">Form kontribusi akan diaktifkan <span aria-hidden="true">→</span></span><small class="contact-note">Formulir kontribusi akan diaktifkan setelah kanal resmi dan mekanisme pemeriksaan ditetapkan.</small></div></div>
+    <section class="cu-closing-section">
+      <div class="cu-closing-orbit"></div>
+      <div class="cu-closing-content cu-reveal">
+        <span class="cu-eyebrow">THE NEXT IDEA STARTS HERE</span>
+        <h2>Temukan karya.<br><em>Bagikan pengetahuan.</em></h2>
+        <p>Jelajahi koleksi CREATIVE UIN dan temukan perspektif baru dari lingkungan akademik FISIP.</p>
+        <div class="cu-closing-actions"><a class="cu-button cu-button-gold" href="books.html">Mulai menjelajah <span>↗</span></a><a class="cu-text-link cu-text-light" href="admin.html">Portal pengelola <span>→</span></a></div>
+      </div>
+      <div class="cu-closing-stamp">IDEAS<br>SHOULD<br>MOVE.</div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-top"><a class="brand footer-brand" href="#"><span class="brand-mark">C<span>U</span></span><span class="brand-copy"><strong>CREATIVE UIN</strong><small>FISIP · UIN Sunan Gunung Djati Bandung</small></span></a><p>Ruang literasi, publikasi,<br>dan karya kreatif.</p><div class="footer-links"><a class="back-top" href="#">KEMBALI KE ATAS ↑</a><a class="back-top" href="admin.html">PORTAL PENGELOLA ↗</a></div></div>
-    <div class="footer-bottom"><span>© <span id="currentYear"></span> CREATIVE UIN · KONSEP PLATFORM</span><span>DIKEMBANGKAN UNTUK FISIP UIN BANDUNG</span></div>
+  <footer class="cu-footer">
+    <div class="cu-footer-top">
+      <a class="cu-brand cu-brand-footer" href="index.html"><span class="cu-brand-mark">C<span>U</span></span><span class="cu-brand-copy"><strong>CREATIVE UIN</strong><small>FISIP · UIN SUNAN GUNUNG DJATI</small></span></a>
+      <p>Ruang literasi, publikasi,<br>dan kreativitas akademik.</p>
+      <div class="cu-footer-nav"><a href="books.html">Toko Buku</a><a href="journals.html">Jurnal</a><a href="merchandise.html">Merchandise</a><a href="admin.html">Portal Pengelola ↗</a></div>
+    </div>
+    <div class="cu-footer-bottom"><span>© <span id="currentYear"></span> CREATIVE UIN</span><span>DIKEMBANGKAN UNTUK FISIP · UIN SUNAN GUNUNG DJATI BANDUNG</span><a href="#main">KEMBALI KE ATAS ↑</a></div>
   </footer>
-
-  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
-    <button class="dialog-close" id="dialogClose" type="button" aria-label="Tutup detail">×</button>
-    <div id="detailContent"></div>
-  </dialog>
-  <div class="prototype-ribbon">PRATINJAU KONSEP · DATA SIMULASI</div>
 </body>
 </html>
