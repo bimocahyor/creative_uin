@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2c">
+  <meta name="description" content="Pusat literasi, publikasi akademik, dan produk kreatif FISIP UIN Sunan Gunung Djati Bandung.">
+  <title>CREATIVE UIN — Literasi, Publikasi & Produk Kreatif</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="CREATIVE UIN, beranda">
+        <span class="brand-mark">C<span>U</span></span>
+        <span class="brand-copy"><strong>CREATIVE UIN</strong><small>FISIP · UIN Sunan Gunung Djati Bandung</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="#koleksi">Koleksi</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kontribusi">Kontribusi</a>
+        <a class="nav-cta" href="#koleksi">Jelajahi katalog <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-grain"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow light"><span class="eyebrow-line"></span> RUANG KARYA & PENGETAHUAN</div>
+          <h1>Gagasan tumbuh.<br><em>Karya menemukan</em><br>pembacanya.</h1>
+          <p>Temukan buku karya dosen, publikasi ilmiah, dan produk kreatif dari lingkungan FISIP UIN Sunan Gunung Djati Bandung.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#koleksi">Jelajahi koleksi <span aria-hidden="true">↗</span></a>
+            <a class="text-link light-link" href="#tentang">Kenali platform <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-note"><span class="status-dot"></span> Satu ruang untuk literasi, publikasi, dan kreativitas.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+          <div class="art-book book-back"><span>FISIP</span><b>IDEAS<br>IN MOTION</b></div>
+          <div class="art-book book-front"><small>RUANG KARYA</small><b>THE<br>POWER OF<br>KNOWLEDGE</b><span>CREATIVE UIN · 01</span></div>
+          <div class="art-caption">KNOWLEDGE<br>SHOULD MOVE.</div>
+        </div>
+      </div>
+      <div class="hero-bottom"><span>01 / LITERASI</span><span>02 / PUBLIKASI</span><span>03 / KREATIVITAS</span></div>
+    </section>
+
+    <section class="intro-strip" id="tentang">
+      <div class="intro-lead"><span class="section-index">01 — TENTANG PLATFORM</span><h2>Lebih dekat dengan<br><em>karya akademik.</em></h2></div>
+      <p>CREATIVE UIN dirancang sebagai ruang temu antara pengetahuan dan pembacanya. Mahasiswa dapat menemukan referensi, mengenal karya dosen, serta mengakses produk kreatif dalam satu tempat.</p>
+      <div class="intro-stamp"><span>FISIP</span><small>UIN BANDUNG</small></div>
+    </section>
+
+    <section class="catalog-section" id="koleksi">
+      <div class="section-heading">
+        <div><span class="section-index">02 — JELAJAHI</span><h2>Temukan yang<br><em>sedang kamu cari.</em></h2></div>
+        <p>Dari gagasan dalam buku hingga karya ilmiah, semua dimulai dari rasa ingin tahu.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="collection-tabs" role="tablist" aria-label="Jenis koleksi">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="books">Buku dosen <span>04</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="journals">Jurnal <span>03</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="merch">Merchandise <span>04</span></button>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="searchInput" type="search" placeholder="Cari judul, penulis, atau topik..." aria-label="Cari koleksi">
+          <kbd>/</kbd>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-label">JELAJAHI BERDASARKAN</div>
+        <div class="filter-chips" id="filterChips" aria-label="Filter koleksi">
+          <button type="button" class="filter-chip active" data-filter="Semua">Semua</button>
+          <button type="button" class="filter-chip" data-filter="Sosiologi">Sosiologi</button>
+          <button type="button" class="filter-chip" data-filter="Ilmu Politik">Ilmu Politik</button>
+          <button type="button" class="filter-chip" data-filter="Administrasi Publik">Administrasi Publik</button>
+          <button type="button" class="filter-chip" data-filter="Komunikasi">Komunikasi</button>
+        </div>
+      </div>
+      <div class="results-line"><span id="resultsLabel">KOLEKSI PILIHAN</span><span id="resultsCount">04 ITEM</span></div>
+      <div class="collection-grid" id="collectionGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>Belum ada koleksi yang cocok.</h3><p>Coba kata kunci atau kategori yang berbeda.</p><button type="button" class="text-link" id="resetSearch">Hapus pencarian →</button></div>
+      <div class="catalog-foot"><span>MENAMPILKAN KATALOG</span><span class="foot-rule"></span><span>RUANG PENGETAHUAN FISIP</span></div>
+    </section>
+
+    <section class="feature-band">
+      <div class="feature-number">03</div>
+      <div class="feature-copy"><span class="section-index light-index">REKOMENDASI AKADEMIK</span><h2>Referensi yang tepat<br>membuka <em>perspektif baru.</em></h2><p>Kelak, temukan buku berdasarkan mata kuliah, program studi, dan bidang kajian. Katalog ini akan berkembang menjadi teman perjalanan akademik mahasiswa.</p><a href="#kontribusi" class="text-link light-link">Ikut mengembangkan koleksi <span aria-hidden="true">→</span></a></div>
+      <div class="feature-side"><div class="quote-mark">“</div><p>Pengetahuan menjadi lebih bermakna ketika dapat diakses dan dibagikan.</p><span>CREATIVE UIN / MANIFESTO</span></div>
+    </section>
+
+    <section class="contribute-section" id="kontribusi">
+      <div class="contribute-top"><span class="section-index">04 — KOLABORASI</span><span class="contribute-tag">OPEN FOR IDEAS</span></div>
+      <div class="contribute-body"><h2>Punya karya untuk<br>dibagikan?</h2><div><p>Dosen, pengelola jurnal, dan komunitas mahasiswa dapat berkontribusi menghadirkan karya serta publikasi di platform ini. Setiap materi akan melalui proses verifikasi sebelum ditampilkan.</p><a class="button button-dark" href="mailto:creativeuin@example.com?subject=Kontribusi%20CREATIVE%20UIN">Ajukan kontribusi <span aria-hidden="true">↗</span></a><small class="contact-note">Alamat email ini masih berupa contoh dan perlu diganti sebelum peluncuran.</small></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top"><a class="brand footer-brand" href="#"><span class="brand-mark">C<span>U</span></span><span class="brand-copy"><strong>CREATIVE UIN</strong><small>FISIP · UIN Sunan Gunung Djati Bandung</small></span></a><p>Ruang literasi, publikasi,<br>dan karya kreatif.</p><a class="back-top" href="#">KEMBALI KE ATAS ↑</a></div>
+    <div class="footer-bottom"><span>© <span id="currentYear"></span> CREATIVE UIN · KONSEP PLATFORM</span><span>DIKEMBANGKAN UNTUK FISIP UIN BANDUNG</span></div>
+  </footer>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Tutup detail">×</button>
+    <div id="detailContent"></div>
+  </dialog>
+  <div class="prototype-ribbon">PRATINJAU KONSEP · DATA SIMULASI</div>
+</body>
+</html>
