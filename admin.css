@@ -153,3 +153,57 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+.diagnostic-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.diagnostic-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eeeae2;
+}
+.diagnostic-top h2 {
+  margin: 9px 0 6px;
+  color: var(--navy);
+  font: 600 24px var(--serif);
+}
+.diagnostic-top p {
+  margin: 0;
+  color: #838d96;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.diagnostic-list { display: grid; }
+.diagnostic-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  border-bottom: 1px solid #f0ede6;
+}
+.diag-state { width: 8px; height: 8px; border-radius: 50%; background: #b8b8b1; }
+.diag-state.pending { background: #c5a66d; }
+.diag-state.success { background: #4f8a67; }
+.diag-state.error { background: #b45249; }
+.diagnostic-row strong, .diagnostic-row small { display: block; }
+.diagnostic-row strong { color: #334454; font-size: 10px; }
+.diagnostic-row small { margin-top: 4px; color: #8d969d; font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
+.diag-result { color: #9a958b; font-size: 8px; font-weight: 850; letter-spacing: .1em; }
+.diag-result.success { color: #4f8161; }
+.diag-result.error { color: #a64a42; }
+.diagnostic-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 17px; }
+.diagnostic-footer > span { color: #9a9b96; font-size: 8px; }
+.diagnostic-privacy { margin: 18px 0 0; color: #989d9e; font-size: 8px; line-height: 1.6; }
+@media (max-width: 720px) {
+  .diagnostic-panel { padding: 17px 14px; }
+  .diagnostic-top { flex-direction: column; }
+  .diagnostic-row { grid-template-columns: 10px minmax(0,1fr); gap: 9px; padding: 11px 0; }
+  .diag-result { grid-column: 2; }
+  .diagnostic-footer { align-items: flex-start; flex-direction: column; }
+}
