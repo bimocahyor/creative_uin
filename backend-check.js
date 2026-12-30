@@ -221,6 +221,49 @@ async function runChecks() {
   latestResults = rows.concat([authHealthOutcome, authPostOutcome]);
   renderRows(latestResults);
 
+  let sdkAuthOutcome;
+  try {
+    const sdkResult = await client.auth.signInWithPassword({
+      email: "creative-uin-auth-diagnostic@invalid.example",
+      password: "diagnostic-only-invalid-password"
+    });
+    if (sdkResult.error) {
+      const error = sdkResult.error;
+      const status = Number(error.status || 0);
+      sdkAuthOutcome = {
+        name: "Supabase SDK login (dummy)",
+        detail: "SDK menyelesaikan permintaan dan menerima respons. Jenis: " +
+          (error.name || "AuthApiError") +
+          (status ? " · HTTP " + status : "") +
+          (error.code ? " · kode " + error.code : "") +
+          ". Pesan: " + (error.message || "Tidak tersedia") +
+          ". Kredensial diagnostik dummy digunakan, bukan akun admin.",
+        status: status >= 500 || !status ? "error" : "success",
+        label: status >= 500 || !status ? "PERLU DICEK" : "SDK MERESPONS"
+      };
+    } else {
+      sdkAuthOutcome = {
+        name: "Supabase SDK login (dummy)",
+        detail: "SDK tidak mengembalikan error untuk kredensial diagnostik dummy. Periksa konfigurasi Auth.",
+        status: "warning",
+        label: "HASIL TIDAK TERDUGA"
+      };
+    }
+  } catch (error) {
+    sdkAuthOutcome = {
+      name: "Supabase SDK login (dummy)",
+      detail: "SDK gagal menyelesaikan permintaan. Jenis: " + (error.name || "Error") +
+        (error.status ? " · HTTP " + error.status : "") +
+        (error.code ? " · kode " + error.code : "") +
+        ". Pesan: " + (error.message || "Tidak tersedia"),
+      status: "error",
+      label: "SDK GAGAL"
+    };
+  }
+
+  latestResults = rows.concat([authHealthOutcome, authPostOutcome, sdkAuthOutcome]);
+  renderRows(latestResults);
+
   const outcomes = await Promise.all(TABLES.map(async ([table, label]) => {
     try {
       const { data, error } = await client.from(table).select("id").limit(1);
@@ -248,12 +291,15 @@ async function runChecks() {
     }
   }));
 
-  latestResults = rows.concat([authHealthOutcome, authPostOutcome], outcomes);
+  latestResults = rows.concat([authHealthOutcome, authPostOutcome, sdkAuthOutcome], outcomes);
   renderRows(latestResults);
-  const failed = [authHealthOutcome, authPostOutcome, ...outcomes].filter(row => row.status === "error").length;
+  const failed = [authHealthOutcome, authPostOutcome, sdkAuthOutcome, ...outcomes]
+    .filter(row => row.status === "error").length;
   if (failed === 0) {
     overallTitle.textContent = "Koneksi layanan berhasil";
-    overallDescription.textContent = "Auth dan endpoint POST merespons, serta semua tabel publik dapat dibaca. Jika login admin tetap gagal, periksa akun dan konfigurasi akses.";
+    overallDescription.textContent = sdkAuthOutcome.status === "success"
+      ? "Auth, endpoint POST, SDK, dan semua tabel merespons. Jika login admin tetap gagal, periksa akun, kata sandi, email terkonfirmasi, dan peran pengelola."
+      : "Pemeriksaan jaringan berhasil; periksa hasil SDK dan setiap layanan di bawah.";
   } else {
     overallTitle.textContent = failed + " pemeriksaan gagal";
     overallDescription.textContent = authHealthOutcome.status === "error"
