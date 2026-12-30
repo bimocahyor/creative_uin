@@ -254,7 +254,7 @@ function render() {
   const filtered = items.filter(item => {
     const searchable = [
       item.title, item.author, item.category, item.synopsis, item.abstract,
-      item.detail, item.tag, item.year, ...(item.keywords || [])
+      item.detail, item.tag, item.year, item.relatedCourses, ...(item.keywords || [])
     ].join(" ").toLocaleLowerCase("id");
     const matchQuery = !query || searchable.includes(query);
     const matchFilter = state.filter === "Semua" || item.category === state.filter;
@@ -342,6 +342,11 @@ function openDetail(id) {
   const synopsis = '<section class="detail-section"><h3>' +
     (isMerch ? "Deskripsi produk" : isJournal ? "Tentang jurnal" : "Ringkasan buku") +
     '</h3><p>' + escapeHTML(item.synopsis || item.detail || "") + '</p></section>';
+  const authorProfile = !isMerch && !isJournal && item.authorBio
+    ? '<section class="detail-section"><h3>Tentang penulis</h3><p>' + escapeHTML(item.authorBio) + '</p></section>' : "";
+  const courseInfo = !isMerch && !isJournal && Array.isArray(item.relatedCourses) && item.relatedCourses.length
+    ? '<section class="detail-section"><h3>Mata kuliah terkait</h3><div class="course-tags">' +
+      item.relatedCourses.map(course => '<span>' + escapeHTML(course) + '</span>').join("") + '</div></section>' : "";
 
   detailContent.innerHTML =
     '<div class="detail-layout">' + art +
@@ -349,7 +354,7 @@ function openDetail(id) {
         '<span class="section-index">' + escapeHTML(item.type) + ' / DATA SIMULASI</span>' +
         '<h2 id="detailTitle">' + escapeHTML(item.title) + '</h2>' +
         '<p class="detail-byline">' + escapeHTML(item.author) + '</p>' +
-        price + synopsis + abstract + articleList + toc +
+        price + synopsis + abstract + authorProfile + courseInfo + articleList + toc +
         '<div class="detail-facts">' + renderMeta(item.meta) + '</div>' +
         '<div class="detail-actions">' + action + '</div>' +
         '<div class="detail-notice"><strong>Catatan:</strong> ' + escapeHTML(item.availability ||
@@ -463,7 +468,10 @@ function mapBookRow(row) {
     synopsis: row.synopsis || "",
     abstract: row.abstract || "",
     tableOfContents: row.table_of_contents || "",
-    detail: row.author_bio || "",
+    detail: "",
+    authorBio: row.author_bio || "",
+    relatedCourses: Array.isArray(row.related_courses) ? row.related_courses : [],
+    keywords: Array.isArray(row.keywords) ? row.keywords : [],
     stockStatus: row.stock_status || "unknown",
     availability: stockLabel(row.stock_status),
     coverUrl: row.cover_url || "",
