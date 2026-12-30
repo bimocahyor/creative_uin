@@ -324,3 +324,20 @@ using (
 -- After creating the first user in Supabase Auth, assign the administrator role:
 -- insert into public.staff_roles (user_id, role)
 -- select id, 'super_admin' from auth.users where email = 'ADMIN_EMAIL';
+
+
+-- Explicit API grants. Row Level Security above remains the authorization layer.
+grant usage on schema public to anon, authenticated;
+
+grant select on public.books, public.journals, public.journal_articles,
+  public.merchandise, public.announcements to anon, authenticated;
+
+grant select, insert, update, delete on public.books, public.journals,
+  public.journal_articles, public.merchandise, public.announcements
+  to authenticated;
+
+grant select on public.staff_roles to authenticated;
+
+grant select, insert, update on public.publication_submissions to authenticated;
+
+grant all privileges on all tables in schema public to service_role;
