@@ -16,8 +16,8 @@ returns boolean
 language sql
 stable
 security definer
-set search_path = public
-as $$
+set search_path = ''
+as $
   select exists (
     select 1
     from public.staff_roles
@@ -293,10 +293,9 @@ values (
 )
 on conflict (id) do nothing;
 
+-- The bucket is public, so approved images can be fetched by their public URL.
+-- Do not grant anon SELECT on storage.objects: that would also allow listing.
 drop policy if exists "public reads catalog media" on storage.objects;
-create policy "public reads catalog media" on storage.objects
-for select to anon, authenticated
-using (bucket_id = 'catalog-media');
 
 drop policy if exists "staff uploads catalog media" on storage.objects;
 create policy "staff uploads catalog media" on storage.objects
