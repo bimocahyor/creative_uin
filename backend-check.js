@@ -85,6 +85,50 @@ async function runChecks() {
     auth: { persistSession: false, autoRefreshToken: false }
   });
 
+  let authHealthOutcome;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    let response;
+    try {
+      response = await fetch(CONFIG.url.replace(/\\/$/, "") + "/auth/v1/health", {
+        method: "GET",
+        headers: { apikey: CONFIG.publishableKey },
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    const health = await response.json().catch(() => ({}));
+    if (response.ok) {
+      authHealthOutcome = {
+        name: "Layanan autentikasi (Auth / GoTrue)",
+        detail: "Endpoint Auth merespons dengan HTTP " + response.status +
+          (health.version ? " · GoTrue " + health.version : "") + ".",
+        status: "success",
+        label: "TERHUBUNG"
+      };
+    } else {
+      authHealthOutcome = {
+        name: "Layanan autentikasi (Auth / GoTrue)",
+        detail: "Endpoint Auth merespons, tetapi menolak pemeriksaan dengan HTTP " + response.status +
+          ". Periksa API key dan status layanan Auth di Supabase.",
+        status: "error",
+        label: "HTTP " + response.status
+      };
+    }
+  } catch (error) {
+    authHealthOutcome = {
+      name: "Layanan autentikasi (Auth / GoTrue)",
+      detail: error.name === "AbortError"
+        ? "Permintaan ke Auth melewati batas 10 detik."
+        : "Browser tidak menerima respons dari endpoint Auth. Kemungkinan gangguan jaringan, DNS, CORS, pemblokir script, atau layanan Auth.",
+      status: "error",
+      label: error.name === "AbortError" ? "TIMEOUT" : "GAGAL"
+    };
+  }
+
   const outcomes = await Promise.all(TABLES.map(async ([table, label]) => {
     try {
       const { data, error } = await client.from(table).select("id").limit(1);
@@ -112,15 +156,17 @@ async function runChecks() {
     }
   }));
 
-  latestResults = rows.concat(outcomes);
+  latestResults = rows.concat([authHealthOutcome], outcomes);
   renderRows(latestResults);
-  const failed = outcomes.filter(row => row.status === "error").length;
+  const failed = [authHealthOutcome, ...outcomes].filter(row => row.status === "error").length;
   if (failed === 0) {
     overallTitle.textContent = "Koneksi database berhasil";
     overallDescription.textContent = "Semua tabel publik dapat dibaca. Berikutnya uji login pada portal admin.";
   } else {
     overallTitle.textContent = failed + " pemeriksaan tabel gagal";
-    overallDescription.textContent = "Periksa nama tabel, grant SELECT, kebijakan RLS, serta konfigurasi Supabase.";
+    overallDescription.textContent = authHealthOutcome.status === "error"
+      ? "Layanan Auth belum dapat dipastikan. Gunakan hasil pemeriksaan Auth / GoTrue untuk menentukan langkah perbaikan."
+      : "Periksa nama tabel, grant SELECT, kebijakan RLS, serta konfigurasi Supabase.";
   }
   checkedAt.textContent = "Diperiksa: " + new Date().toLocaleString("id-ID");
   runButton.disabled = false;
