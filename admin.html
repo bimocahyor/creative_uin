@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2c">
+  <meta name="description" content="Portal administrasi CREATIVE UIN.">
+  <title>Portal Pengelola — CREATIVE UIN</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="admin-header">
+    <a class="admin-brand" href="index.html">
+      <span class="brand-mark">C<span>U</span></span>
+      <span><strong>CREATIVE UIN</strong><small>PORTAL PENGELOLA</small></span>
+    </a>
+    <a class="back-link" href="index.html">← Kembali ke website</a>
+  </header>
+
+  <main class="admin-main">
+    <section class="config-notice" id="configNotice" hidden>
+      <span class="notice-icon">!</span>
+      <div>
+        <strong>Supabase belum dikonfigurasi.</strong>
+        <p>Isi URL proyek dan publishable key pada <code>supabase-config.js</code> setelah membuat proyek Supabase. Portal ini belum dapat melakukan login atau menyimpan data sebelum konfigurasi tersebut tersedia.</p>
+        <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Buka Supabase Dashboard ↗</a>
+      </div>
+    </section>
+
+    <section class="login-layout" id="loginView">
+      <div class="login-intro">
+        <span class="eyebrow">RUANG KERJA INTERNAL</span>
+        <h1>Kelola karya.<br><em>Rawat pengetahuan.</em></h1>
+        <p>Masuk menggunakan akun pengelola yang telah dibuat melalui Supabase Authentication. Pendaftaran akun publik tidak disediakan.</p>
+        <div class="login-footnote"><span></span> Akses dibatasi berdasarkan peran pengelola.</div>
+      </div>
+      <form class="login-card" id="loginForm">
+        <span class="section-kicker">AUTENTIKASI</span>
+        <h2>Masuk ke dashboard</h2>
+        <p class="muted">Gunakan email dan kata sandi pengelola.</p>
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="nama@institusi.ac.id" required>
+        <label for="loginPassword">Kata sandi</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+        <button class="primary-button" id="loginButton" type="submit">Masuk <span>→</span></button>
+        <div class="form-message" id="loginMessage" role="status" aria-live="polite"></div>
+        <small class="security-note">Jangan bagikan kata sandi. Admin tidak akan meminta kata sandi melalui WhatsApp atau pesan pribadi.</small>
+      </form>
+    </section>
+
+    <section class="dashboard" id="dashboardView" hidden>
+      <aside class="sidebar">
+        <div class="side-caption">MENU PENGELOLAAN</div>
+        <nav class="side-nav" id="resourceNav" aria-label="Menu administrasi">
+          <button type="button" class="side-item active" data-resource="books"><span>▤</span> Buku dosen</button>
+          <button type="button" class="side-item" data-resource="journals"><span>▥</span> Jurnal</button>
+          <button type="button" class="side-item" data-resource="merchandise"><span>◇</span> Merchandise</button>
+          <button type="button" class="side-item" data-resource="submissions"><span>⇥</span> Pengajuan karya</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-initial" id="userInitial">A</div>
+          <div class="user-data"><strong id="userEmail">Pengelola</strong><small id="userRole">Role</small></div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-top">
+          <div>
+            <span class="section-kicker">DASHBOARD / <span id="resourceBreadcrumb">BUKU</span></span>
+            <h1 id="workspaceTitle">Buku dosen</h1>
+          </div>
+          <button type="button" class="logout-button" id="logoutButton">Keluar ↗</button>
+        </div>
+        <div class="workspace-message" id="workspaceMessage" role="status" aria-live="polite"></div>
+
+        <section class="resource-view" id="resourceView">
+          <div class="resource-toolbar">
+            <div><strong id="recordCount">0 koleksi</strong><span>Daftar konten pada database</span></div>
+            <button class="primary-button compact" type="button" id="newRecordButton">Tambah koleksi <span>＋</span></button>
+          </div>
+          <div class="resource-layout">
+            <section class="record-panel">
+              <div class="panel-heading"><strong>Daftar koleksi</strong><span id="listHint">Pilih item untuk mengubah</span></div>
+              <div class="record-list" id="recordList"></div>
+            </section>
+            <section class="editor-panel">
+              <div class="panel-heading"><strong id="editorTitle">Tambah koleksi</strong><span id="editorHint">Status awal: draft</span></div>
+              <form id="recordForm">
+                <div class="dynamic-fields" id="dynamicFields"></div>
+                <div class="upload-field" id="uploadField">
+                  <label for="imageFile">Unggah sampul atau foto produk (opsional)</label>
+                  <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+                  <small>Maksimum 5 MB. Format JPG, PNG, atau WebP. Hanya sampul dan foto promosi yang diizinkan.</small>
+                </div>
+                <div class="editor-actions">
+                  <button class="primary-button" type="submit" id="saveButton">Simpan perubahan <span>→</span></button>
+                  <button class="secondary-button" type="button" id="cancelEditButton">Batal</button>
+                  <button class="delete-button" type="button" id="deleteRecordButton" hidden>Hapus</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="submission-view" id="submissionView" hidden>
+          <div class="resource-toolbar">
+            <div><strong id="submissionCount">0 pengajuan</strong><span>Materi yang dikirim untuk ditinjau</span></div>
+          </div>
+          <div class="submission-list" id="submissionList"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <span>CREATIVE UIN · PORTAL INTERNAL</span>
+    <span>Jaga kerahasiaan akun dan data pengelola.</span>
+  </footer>
+</body>
+</html>
