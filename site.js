@@ -60,22 +60,14 @@
       }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" })
     : null;
 
-  window.refreshCreativeReveal = function () {
-    const nodes = document.querySelectorAll(".cu-reveal:not([data-reveal-observed])");
-    nodes.forEach(node => {
-      node.setAttribute("data-reveal-observed", "true");
-      if (revealObserver) revealObserver.observe(node);
-      else node.classList.add("is-visible");
-    });
-  };
-  window.refreshCreativeReveal();
-
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (finePointer && !reducedMotion) {
-    const interactiveCards = document.querySelectorAll(
-      ".cu-space-card, .cu-featured-card, .cu-catalog-card, .cu-button, .cu-nav-admin"
-    );
-    interactiveCards.forEach(card => {
+  const pointerSelector = ".cu-space-card, .cu-featured-card, .cu-catalog-card, .cu-button, .cu-nav-admin";
+
+  function bindPointerEffects(root = document) {
+    if (!finePointer || reducedMotion) return;
+    root.querySelectorAll(pointerSelector).forEach(card => {
+      if (card.dataset.pointerBound === "true") return;
+      card.dataset.pointerBound = "true";
       let frame = 0;
       let latestX = 50;
       let latestY = 50;
@@ -107,6 +99,17 @@
       });
     });
   }
+
+  window.refreshCreativeReveal = function () {
+    const nodes = document.querySelectorAll(".cu-reveal:not([data-reveal-observed])");
+    nodes.forEach(node => {
+      node.setAttribute("data-reveal-observed", "true");
+      if (revealObserver) revealObserver.observe(node);
+      else node.classList.add("is-visible");
+    });
+    bindPointerEffects();
+  };
+  window.refreshCreativeReveal();
 
   if (!reducedMotion) {
     document.addEventListener("visibilitychange", () => {
