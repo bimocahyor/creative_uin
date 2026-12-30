@@ -129,6 +129,67 @@ async function runChecks() {
     };
   }
 
+  let authPostOutcome;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    let response;
+    try {
+      response = await fetch(
+        (CONFIG.url.endsWith("/") ? CONFIG.url.slice(0, -1) : CONFIG.url) + "/auth/v1/token?grant_type=password",
+        {
+          method: "POST",
+          headers: {
+            apikey: CONFIG.publishableKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: "creative-uin-auth-diagnostic@invalid.example",
+            password: "diagnostic-only-invalid-password"
+          }),
+          signal: controller.signal
+        }
+      );
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    if (response.status >= 400 && response.status < 500) {
+      authPostOutcome = {
+        name: "Alur permintaan login (POST)",
+        detail: "Endpoint token menerima POST dan mengembalikan HTTP " + response.status +
+          ". Uji memakai akun dan kata sandi dummy yang sengaja tidak valid; kredensial admin tidak digunakan.",
+        status: "success",
+        label: "POST MERESPONS"
+      };
+    } else if (response.ok) {
+      authPostOutcome = {
+        name: "Alur permintaan login (POST)",
+        detail: "Endpoint token merespons HTTP " + response.status +
+          ". Uji memakai kredensial diagnostik dummy, bukan akun admin.",
+        status: "warning",
+        label: "PERIKSA LANJUT"
+      };
+    } else {
+      authPostOutcome = {
+        name: "Alur permintaan login (POST)",
+        detail: "Endpoint token merespons HTTP " + response.status +
+          ". Koneksi jaringan tersedia, tetapi layanan Auth perlu diperiksa.",
+        status: "error",
+        label: "HTTP " + response.status
+      };
+    }
+  } catch (error) {
+    authPostOutcome = {
+      name: "Alur permintaan login (POST)",
+      detail: error.name === "AbortError"
+        ? "Permintaan POST ke endpoint token melewati batas 10 detik."
+        : "Browser gagal menyelesaikan POST ke endpoint token. Periksa CORS/preflight, ekstensi pemblokir, DNS, atau kebijakan jaringan.",
+      status: "error",
+      label: error.name === "AbortError" ? "TIMEOUT" : "GAGAL"
+    };
+  }
+
   const outcomes = await Promise.all(TABLES.map(async ([table, label]) => {
     try {
       const { data, error } = await client.from(table).select("id").limit(1);
@@ -156,12 +217,12 @@ async function runChecks() {
     }
   }));
 
-  latestResults = rows.concat([authHealthOutcome], outcomes);
+  latestResults = rows.concat([authHealthOutcome, authPostOutcome], outcomes);
   renderRows(latestResults);
-  const failed = [authHealthOutcome, ...outcomes].filter(row => row.status === "error").length;
+  const failed = [authHealthOutcome, authPostOutcome, ...outcomes].filter(row => row.status === "error").length;
   if (failed === 0) {
     overallTitle.textContent = "Koneksi layanan berhasil";
-    overallDescription.textContent = "Semua tabel publik dapat dibaca. Berikutnya uji login pada portal admin.";
+    overallDescription.textContent = "Auth dan endpoint POST merespons, serta semua tabel publik dapat dibaca. Jika login admin tetap gagal, periksa akun dan konfigurasi akses.";
   } else {
     overallTitle.textContent = failed + " pemeriksaan gagal";
     overallDescription.textContent = authHealthOutcome.status === "error"
