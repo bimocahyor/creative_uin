@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2c">
+  <title>Pemeriksaan Backend — CREATIVE UIN</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="backend-check.js" defer></script>
+</head>
+<body>
+  <header class="admin-header">
+    <a class="admin-brand" href="index.html">
+      <span class="brand-mark">C<span>U</span></span>
+      <span><strong>CREATIVE UIN</strong><small>PEMERIKSAAN BACKEND</small></span>
+    </a>
+    <a class="back-link" href="index.html">← Kembali ke website</a>
+  </header>
+  <main class="admin-main">
+    <section class="login-intro" style="margin-bottom:28px">
+      <span class="eyebrow">DIAGNOSTIK SISTEM</span>
+      <h1 style="font-size:clamp(36px,4vw,48px)">Periksa koneksi.<br><em>Pastikan semuanya siap.</em></h1>
+      <p>Halaman ini menguji apakah website dapat membaca tabel publik Supabase. Pemeriksaan hanya membaca maksimal satu ID per tabel dan tidak mengubah data.</p>
+    </section>
+    <section class="config-notice" id="configError" hidden>
+      <span class="notice-icon">!</span>
+      <div><strong>Konfigurasi Supabase belum tersedia.</strong><p>Pastikan URL proyek dan publishable key sudah diisi pada supabase-config.js.</p></div>
+    </section>
+    <section class="diagnostic-panel">
+      <div class="diagnostic-top">
+        <div><span class="section-kicker">HASIL PEMERIKSAAN</span><h2 id="overallTitle">Menunggu pemeriksaan…</h2><p id="overallDescription">Memeriksa konfigurasi dan koneksi database.</p></div>
+        <button class="primary-button compact" id="runAgain" type="button">Periksa ulang ↻</button>
+      </div>
+      <div class="diagnostic-list" id="diagnosticList" aria-live="polite">
+        <div class="diagnostic-row"><span class="diag-state pending"></span><div><strong>Supabase SDK</strong><small>Menunggu pemeriksaan</small></div><span class="diag-result">MENUNGGU</span></div>
+      </div>
+      <div class="diagnostic-footer">
+        <span id="checkedAt">Belum diperiksa</span>
+        <button type="button" class="secondary-button" id="copyResults">Salin hasil pemeriksaan</button>
+      </div>
+      <p class="diagnostic-privacy">Pemeriksaan ini tidak menampilkan URL, key, password, email admin, maupun isi koleksi. Hanya status koneksi dan jumlah baris yang dapat dibaca.</p>
+    </section>
+    <section class="config-notice" style="margin-top:20px">
+      <span class="notice-icon">i</span>
+      <div><strong>Langkah selanjutnya</strong><p>Jika semua pemeriksaan berhasil, lanjutkan ke <code>admin.html</code> untuk menguji login. Jika ada yang gagal, salin hasil pemeriksaan dan kirimkan teksnya agar penyebabnya dapat ditentukan.</p><a href="admin.html">Buka portal pengelola ↗</a></div>
+    </section>
+  </main>
+  <footer class="admin-footer"><span>CREATIVE UIN · DIAGNOSTIK</span><span>PEMERIKSAAN BACA SAJA · TANPA PERUBAHAN DATA</span></footer>
+</body>
+</html>
