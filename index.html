@@ -67,13 +67,13 @@
 
       <div class="catalog-toolbar">
         <div class="collection-tabs" role="tablist" aria-label="Jenis koleksi">
-          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="books">Buku dosen <span>04</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="journals">Jurnal <span>03</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="merch">Merchandise <span>04</span></button>
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="books">Buku dosen <span class="tab-count">04</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="journals">Jurnal <span class="tab-count">03</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="merch">Merchandise <span class="tab-count">04</span></button>
         </div>
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-          <input id="searchInput" type="search" placeholder="Cari judul, penulis, atau topik..." aria-label="Cari koleksi">
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Cari judul, penulis, atau topik..." aria-label="Cari koleksi">
           <kbd>/</kbd>
         </div>
       </div>
@@ -88,7 +88,7 @@
           <button type="button" class="filter-chip" data-filter="Komunikasi">Komunikasi</button>
         </div>
       </div>
-      <div class="results-line"><span id="resultsLabel">KOLEKSI PILIHAN</span><span id="resultsCount">04 ITEM</span></div>
+      <div class="results-line"><span id="resultsLabel">KOLEKSI PILIHAN</span><span id="resultsCount" aria-live="polite">04 ITEM</span></div>
       <div class="collection-grid" id="collectionGrid" aria-live="polite"></div>
       <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>Belum ada koleksi yang cocok.</h3><p>Coba kata kunci atau kategori yang berbeda.</p><button type="button" class="text-link" id="resetSearch">Hapus pencarian →</button></div>
       <div class="catalog-foot"><span>MENAMPILKAN KATALOG</span><span class="foot-rule"></span><span>RUANG PENGETAHUAN FISIP</span></div>
