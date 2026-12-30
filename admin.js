@@ -27,6 +27,8 @@ const RESOURCE_CONFIG = {
       { name: "slug", label: "Slug / URL", hint: "Boleh dikosongkan; akan dibuat otomatis dari judul." },
       { name: "author_name", label: "Nama penulis", required: true },
       { name: "program", label: "Program studi / bidang" },
+      { name: "related_courses", label: "Mata kuliah terkait", hint: "Pisahkan dengan koma. Contoh: Teori Sosiologi Modern, Sosiologi Perkotaan", full: true },
+      { name: "keywords", label: "Kata kunci", hint: "Pisahkan dengan koma. Contoh: masyarakat, perubahan sosial, kebudayaan", full: true },
       { name: "author_bio", label: "Profil singkat penulis", type: "textarea", full: true },
       { name: "synopsis", label: "Sinopsis / ringkasan", type: "textarea", full: true },
       { name: "abstract", label: "Abstrak", type: "textarea", full: true },
@@ -324,7 +326,7 @@ function collectPayload() {
       value = value === "" ? null : Number(value);
       if (value !== null && !Number.isFinite(value)) throw new Error(field.label + " harus berupa angka yang valid.");
     }
-    if (["size_options", "color_options"].includes(field.name)) {
+    if (["size_options", "color_options", "related_courses", "keywords"].includes(field.name)) {
       value = value ? value.split(",").map(part => part.trim()).filter(Boolean) : [];
     }
     payload[field.name] = value === "" ? null : value;
