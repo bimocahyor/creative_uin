@@ -63,16 +63,18 @@ Repository ini berisi **prototipe front-end** dan rancangan database awal.
 | Bagian | Pilihan awal | Biaya awal |
 |---|---|---:|
 | Source code | GitHub repository | Rp0 |
-| Hosting front-end | Cloudflare Pages Free | Rp0 |
+| Hosting front-end | Cloudflare Workers Static Assets | Rp0 dalam kuota gratis |
 | Database dan autentikasi | Supabase Free | Rp0 dalam kuota gratis |
 | Pemesanan buku/merchandise | Tautan marketplace atau WhatsApp | Rp0 biaya integrasi |
-| Domain | Subdomain bawaan `pages.dev` | Rp0 |
+| Alamat publik | Subdomain bawaan `workers.dev` | Rp0 |
 
 Kuota layanan gratis dapat berubah. Supabase Free memiliki batas database, penyimpanan, dan bandwidth serta proyek dapat dijeda setelah periode tidak aktif. Ini cocok untuk prototipe/pilot, bukan jaminan layanan produksi tanpa pemantauan. Jangan menyimpan file buku penuh dalam storage tanpa izin dan jangan menjadikan platform gratis sebagai satu-satunya salinan arsip.
 
 ### Catatan hosting
 
-GitHub tetap dipakai untuk source code. Untuk situs yang memuat katalog penjualan, gunakan hosting seperti Cloudflare Pages, bukan GitHub Pages. Kebijakan GitHub Pages membatasi pemakaian Pages sebagai hosting situs e-commerce/online business.
+GitHub tetap dipakai sebagai source code. Website saat ini disajikan melalui Cloudflare Workers Static Assets pada subdomain `workers.dev`. Konfigurasi `wrangler.jsonc` memakai direktori root untuk file HTML/CSS/JS, sedangkan `.assetsignore` mengecualikan dokumentasi dan folder SQL dari aset publik.
+
+Untuk deployment otomatis, hubungkan Worker yang sudah ada melalui **Workers & Pages → pilih Worker → Settings → Builds → Connect**, pilih repository ini dan branch `main`. Untuk situs HTML biasa, build command dikosongkan dan deploy command menggunakan `npx wrangler deploy`. Setiap commit pada branch produksi kemudian dapat memicu deployment otomatis.
 
 ## Portal pengelola
 
@@ -90,15 +92,22 @@ Pengelola membuat akun melalui Supabase Dashboard, kemudian menetapkan peran men
 
 Buka `index.html` di browser, atau jalankan server statis lokal dari folder proyek. Tidak ada proses build atau paket npm pada prototipe saat ini.
 
-## Deploy ke Cloudflare Pages
+## Deploy ke Cloudflare Workers
 
-1. Masuk ke Cloudflare Dashboard dan pilih **Workers & Pages → Create → Pages → Connect to Git**.
-2. Hubungkan akun GitHub dan pilih repository `bimocahyor/creative_uin`.
-3. Pilih branch `main`.
-4. Framework preset: **None**.
-5. Build command: kosongkan.
-6. Build output directory: `.` sebagai direktori output.
-7. Deploy. Setelah selesai, situs mendapat alamat `*.pages.dev`.
+Konfigurasi Worker berada di `wrangler.jsonc` dan aset publik dibaca dari direktori root. Folder `supabase/`, README, serta berkas konfigurasi tidak ikut dipublikasikan karena dicantumkan dalam `.assetsignore`.
+
+Untuk menghubungkan Worker yang sudah ada:
+
+1. Masuk ke Cloudflare Dashboard → **Workers & Pages**.
+2. Pilih Worker `creative-uin`.
+3. Buka **Settings → Builds → Connect**.
+4. Hubungkan GitHub dan pilih repository `bimocahyor/creative_uin`.
+5. Pilih production branch `main`.
+6. Kosongkan build command untuk situs HTML statis.
+7. Gunakan deploy command `npx wrangler deploy`, lalu simpan dan jalankan deployment.
+8. Pastikan nama Worker tetap `creative-uin`, sesuai dengan `name` pada `wrangler.jsonc`.
+
+Setelah koneksi aktif, push ke branch produksi akan memicu deployment otomatis. Alamat publik menggunakan subdomain `*.workers.dev`.
 
 ## Menyiapkan Supabase
 
