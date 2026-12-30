@@ -908,3 +908,15 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
   }
 }
 
+@media(max-width:620px){
+  .cu-stage-book-back{animation-name:cuHeroBookBackMobile}
+  .cu-stage-book-front{animation-name:cuHeroBookFrontMobile}
+}
+@keyframes cuHeroBookBackMobile{
+  0%,100%{transform:translate(58px,-5px) rotate(10deg)}
+  50%{transform:translate(58px,-14px) rotate(7deg)}
+}
+@keyframes cuHeroBookFrontMobile{
+  0%,100%{transform:translate(-30px,15px) rotate(-8deg)}
+  50%{transform:translate(-30px,7px) rotate(-5deg)}
+}
