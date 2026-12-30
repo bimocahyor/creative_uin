@@ -4,7 +4,7 @@
  * Rendered text is escaped so this file can later consume Supabase records safely.
  */
 
-const COLLECTIONS = {
+const DEMO_COLLECTIONS = {
   books: [
     {
       id: "book-01", type: "Buku dosen", title: "Membaca Masyarakat",
@@ -145,6 +145,8 @@ const COLLECTIONS = {
   ]
 };
 
+let COLLECTIONS = DEMO_COLLECTIONS;
+
 const COLLECTION_LABELS = {
   books: "KATALOG BUKU DOSEN",
   journals: "DIREKTORI JURNAL",
@@ -199,6 +201,11 @@ function getCurrentItems() {
 }
 
 function getArtworkMarkup(item, isMerch = false) {
+  const imageUrl = safeExternalUrl(item.coverUrl || item.imageUrl);
+  if (imageUrl) {
+    return '<img class="catalog-image" src="' + escapeHTML(imageUrl) + '" alt="' +
+      escapeHTML(item.title || "Gambar koleksi") + '" loading="lazy" decoding="async">';
+  }
   if (isMerch) {
     return '<span class="visual-product" aria-hidden="true">' + escapeHTML(item.symbol || "◇") + '</span>' +
       '<span class="product-caption">CREATIVE UIN · SAMPLE PRODUCT</span>';
@@ -321,6 +328,17 @@ function openDetail(id) {
       escapeHTML(item.tableOfContents || "Informasi daftar isi belum tersedia.") + '</p></section>' : "";
   const abstract = '<section class="detail-section"><h3>' + abstractTitle + '</h3><p>' +
     escapeHTML(item.abstract || "Informasi ini belum tersedia.") + '</p></section>';
+  const articleList = isJournal && Array.isArray(item.articles) && item.articles.length
+    ? '<section class="detail-section"><h3>Artikel terbitan</h3><div class="journal-article-list">' +
+      item.articles.map(article => {
+        const articleUrl = safeExternalUrl(article.article_url);
+        const articleTitle = escapeHTML(article.title || "Artikel tanpa judul");
+        const authors = escapeHTML(Array.isArray(article.authors) ? article.authors.join(", ") : "");
+        const link = articleUrl
+          ? '<a href="' + escapeHTML(articleUrl) + '" target="_blank" rel="noopener noreferrer">Buka artikel ↗</a>'
+          : '<span>Tautan artikel belum tersedia</span>';
+        return '<article><strong>' + articleTitle + '</strong><small>' + authors + '</small>' + link + '</article>';
+      }).join("") + '</div></section>' : "";
   const synopsis = '<section class="detail-section"><h3>' +
     (isMerch ? "Deskripsi produk" : isJournal ? "Tentang jurnal" : "Ringkasan buku") +
     '</h3><p>' + escapeHTML(item.synopsis || item.detail || "") + '</p></section>';
@@ -331,7 +349,7 @@ function openDetail(id) {
         '<span class="section-index">' + escapeHTML(item.type) + ' / DATA SIMULASI</span>' +
         '<h2 id="detailTitle">' + escapeHTML(item.title) + '</h2>' +
         '<p class="detail-byline">' + escapeHTML(item.author) + '</p>' +
-        price + synopsis + abstract + toc +
+        price + synopsis + abstract + articleList + toc +
         '<div class="detail-facts">' + renderMeta(item.meta) + '</div>' +
         '<div class="detail-actions">' + action + '</div>' +
         '<div class="detail-notice"><strong>Catatan:</strong> ' + escapeHTML(item.availability ||
@@ -429,5 +447,148 @@ document.addEventListener("keydown", event => {
   }
 });
 
+
+
+function mapBookRow(row) {
+  return {
+    id: row.id,
+    type: "Buku dosen",
+    title: row.title,
+    author: row.author_name,
+    category: row.program || "Lainnya",
+    year: row.published_year || "Tahun belum dicantumkan",
+    tag: row.publisher || "Buku akademik",
+    style: "art-sand",
+    artwork: "KARYA / AKADEMIK",
+    synopsis: row.synopsis || "",
+    abstract: row.abstract || "",
+    tableOfContents: row.table_of_contents || "",
+    detail: row.author_bio || "",
+    stockStatus: row.stock_status || "unknown",
+    availability: stockLabel(row.stock_status),
+    coverUrl: row.cover_url || "",
+    previewUrl: row.preview_url || "",
+    marketplaceUrl: row.marketplace_url || "",
+    whatsappNumber: row.whatsapp_number || "",
+    meta: [
+      ["Program studi", row.program || "Belum dicantumkan"],
+      ["Penerbit", row.publisher || "Belum dicantumkan"],
+      ["ISBN", row.isbn || "Belum dicantumkan"],
+      ["Jumlah halaman", row.page_count || "Belum dicantumkan"]
+    ]
+  };
+}
+
+function mapJournalRow(row, articles) {
+  return {
+    id: row.id,
+    type: "Direktori jurnal",
+    title: row.name,
+    author: row.program || "Pengelola jurnal",
+    category: row.program || "Lainnya",
+    year: "Direktori jurnal",
+    tag: "Jurnal ilmiah",
+    style: "art-cream",
+    artwork: "JURNAL / ILMIAH",
+    synopsis: row.description || "",
+    abstract: row.focus_scope || "",
+    detail: "",
+    ojsUrl: row.ojs_url || "",
+    articles: articles.filter(article => article.journal_id === row.id),
+    availability: "Akses melalui penerbit resmi",
+    meta: [
+      ["Program studi", row.program || "Belum dicantumkan"],
+      ["ISSN", row.issn || "Belum dicantumkan"],
+      ["E-ISSN", row.e_issn || "Belum dicantumkan"],
+      ["Akreditasi", row.accreditation || "Belum diverifikasi"]
+    ]
+  };
+}
+
+function mapMerchandiseRow(row) {
+  return {
+    id: row.id,
+    type: "Merchandise",
+    title: row.name,
+    author: row.category || "Produk kreatif",
+    category: row.category || "Lainnya",
+    year: "Produk",
+    tag: "Merchandise",
+    symbol: "◇",
+    synopsis: row.description || "",
+    abstract: "Informasi produk dan ketersediaan mengikuti data pengelola.",
+    detail: "",
+    stockStatus: row.stock_status || "unknown",
+    availability: stockLabel(row.stock_status),
+    imageUrl: row.image_url || "",
+    price: row.price,
+    marketplaceUrl: row.marketplace_url || "",
+    whatsappNumber: row.whatsapp_number || "",
+    meta: [
+      ["Kategori", row.category || "Lainnya"],
+      ["Harga", row.price == null ? "Belum dicantumkan" : formatPrice(row.price)],
+      ["Jumlah stok", row.stock_quantity == null ? "Tidak dicantumkan" : row.stock_quantity],
+      ["Ukuran", Array.isArray(row.size_options) && row.size_options.length ? row.size_options.join(", ") : "Tidak tersedia"]
+    ]
+  };
+}
+
+function stockLabel(status) {
+  const labels = {
+    ready_stock: "Ready stock",
+    pre_order: "Pre-order melalui WhatsApp",
+    out_of_stock: "Stok habis",
+    unknown: "Informasi stok belum tersedia"
+  };
+  return labels[status] || labels.unknown;
+}
+
+async function loadLiveCatalog() {
+  const config = window.CREATIVE_UIN_SUPABASE || {};
+  const configured = typeof config.url === "string" && config.url.trim() &&
+    typeof config.publishableKey === "string" && config.publishableKey.trim();
+  if (!configured) return;
+
+  const ribbon = document.querySelector(".prototype-ribbon");
+  if (ribbon) ribbon.textContent = "MENGHUBUNGKAN KATALOG…";
+
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    if (ribbon) ribbon.textContent = "SDK DATABASE TIDAK TERSEDIA · DATA SIMULASI";
+    return;
+  }
+
+  try {
+    const client = window.supabase.createClient(config.url.trim(), config.publishableKey.trim(), {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+
+    const [booksResult, journalsResult, articlesResult, merchResult] = await Promise.all([
+      client.from("books").select("*").eq("status", "published").order("published_year", { ascending: false }),
+      client.from("journals").select("*").eq("status", "published").order("name", { ascending: true }),
+      client.from("journal_articles").select("*").eq("status", "published").order("publication_year", { ascending: false }),
+      client.from("merchandise").select("*").eq("status", "published").order("created_at", { ascending: false })
+    ]);
+
+    const failure = [booksResult, journalsResult, articlesResult, merchResult].find(result => result.error);
+    if (failure) throw failure.error;
+
+    COLLECTIONS = {
+      books: (booksResult.data || []).map(mapBookRow),
+      journals: (journalsResult.data || []).map(row => mapJournalRow(row, articlesResult.data || [])),
+      merch: (merchResult.data || []).map(mapMerchandiseRow)
+    };
+
+    state.filter = "Semua";
+    render();
+    if (ribbon) ribbon.textContent = "KATALOG TERHUBUNG · DATA PUBLIK";
+  } catch (error) {
+    console.error("CREATIVE UIN catalog connection:", error);
+    if (ribbon) ribbon.textContent = "KONEKSI DATABASE GAGAL · DATA SIMULASI";
+  }
+}
+
+
 document.getElementById("currentYear").textContent = new Date().getFullYear();
 render();
+loadLiveCatalog();
+
