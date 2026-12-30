@@ -26,7 +26,9 @@ Repository ini berisi **prototipe front-end** dan rancangan database awal.
     ├── admin.js
     ├── README.md
     └── supabase/
-        └── schema.sql
+        ├── schema.sql
+        └── tests/
+            └── security_policies_test.sql
 
 ## Arah fitur
 
@@ -70,6 +72,18 @@ Kuota layanan gratis dapat berubah. Supabase Free memiliki batas database, penyi
 
 GitHub tetap dipakai untuk source code. Untuk situs yang memuat katalog penjualan, gunakan hosting seperti Cloudflare Pages, bukan GitHub Pages. Kebijakan GitHub Pages membatasi pemakaian Pages sebagai hosting situs e-commerce/online business.
 
+## Portal pengelola
+
+Halaman admin tersedia pada `admin.html`. Portal menggunakan Supabase Auth melalui email/kata sandi dan tidak menyediakan pendaftaran akun terbuka. Peran akun dibaca dari tabel `staff_roles`; RLS di database tetap menjadi pengaman utama.
+
+- `super_admin`: akses seluruh katalog dan peninjauan pengajuan.
+- `book_editor`: mengelola buku dan membaca pengajuan.
+- `journal_editor`: mengelola jurnal/artikel dan membaca pengajuan.
+- `merch_editor`: mengelola merchandise.
+- `content_editor`: mengelola peninjauan pengajuan.
+
+Pengelola membuat akun melalui Supabase Dashboard, kemudian menetapkan peran menggunakan SQL. Jangan membuat tombol pendaftaran publik untuk admin.
+
 ## Menjalankan prototipe secara lokal
 
 Buka `index.html` di browser, atau jalankan server statis lokal dari folder proyek. Tidak ada proses build atau paket npm pada prototipe saat ini.
@@ -107,6 +121,14 @@ Buka `index.html` di browser, atau jalankan server statis lokal dari folder proy
 11. Editor dapat menambah, mengubah, menghapus, dan menerbitkan konten sesuai perannya. Unggah foto hanya menerima JPG, PNG, atau WebP hingga 5 MB.
 
 **Keamanan:** public publishable/anon key boleh digunakan pada browser dengan RLS aktif dan kebijakan yang tepat. Portal admin melakukan login melalui Supabase Auth, lalu memeriksa peran di `staff_roles`. Proteksi utama tetap berada di database melalui RLS, bukan sekadar menyembunyikan tombol pada halaman admin. Jangan pernah memasukkan secret/service_role key, password database, atau secret lain ke JavaScript, HTML, maupun repository publik.
+
+## Pemeriksaan keamanan database
+
+Skema mengaktifkan Row Level Security pada tabel yang diakses browser. File `supabase/tests/security_policies_test.sql` berisi pemeriksaan pgTAP untuk memastikan nama kebijakan yang diharapkan tetap ada.
+
+Untuk pengujian lokal berbasis Supabase CLI, siapkan project lokal dan migrasi terlebih dahulu, aktifkan ekstensi pgTAP, lalu jalankan `supabase test db`. Pengujian tersebut belum dijalankan pada repository ini karena belum ada project Supabase yang dikonfigurasi.
+
+Pemeriksaan nama kebijakan bukan pengganti pengujian end-to-end. Sebelum peluncuran, uji akses nyata untuk pengunjung anonim, editor tiap peran, dan super admin, termasuk operasi yang seharusnya ditolak.
 
 ## Kebijakan data dan hak cipta
 
