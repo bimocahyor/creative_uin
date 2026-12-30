@@ -4,28 +4,37 @@ Platform literasi, publikasi akademik, dan produk kreatif untuk lingkungan FISIP
 
 ## Status saat ini
 
-Repository ini berisi **prototipe front-end** dan rancangan database awal.
+Repository ini berisi **website katalog multi-halaman**, portal pengelola, serta rancangan database Supabase.
 
-- Katalog buku, direktori jurnal, dan merchandise sudah memiliki tampilan awal.
-- Pencarian, filter kategori, navigasi mobile, dan dialog detail berjalan menggunakan data simulasi di `app.js`.
-- Data pada prototipe **bukan daftar buku, jurnal, dosen, maupun produk resmi**.
-- Koneksi baca katalog Supabase dan portal admin sudah disiapkan, tetapi baru aktif setelah proyek Supabase dikonfigurasi dan skema SQL dijalankan.
+- Beranda menjadi halaman pengenalan dan pintu masuk ke tiga ruang yang terpisah.
+- `books.html`, `journals.html`, dan `merchandise.html` masing-masing memiliki katalog, pencarian, filter, halaman detail, dan jalur pembelian/tautan resmi sesuai jenis koleksi.
+- Katalog publik hanya menampilkan data berstatus `published`; halaman kosong tidak diisi dengan contoh yang berpotensi disalahartikan sebagai koleksi resmi.
+- Animasi meliputi loader, marquee, elemen dekoratif yang bergerak terus-menerus, dan reveal saat halaman di-scroll. Preferensi `prefers-reduced-motion` tetap dihormati.
+- Koneksi Supabase dan portal admin sudah dikonfigurasi. Pemeriksaan backend telah memastikan endpoint Auth dan lima tabel publik dapat dijangkau.
 - Portal admin mendukung login email/kata sandi, hak akses per peran, CRUD buku/jurnal/merchandise, unggah foto, dan peninjauan pengajuan.
-- Formulir kontribusi publik dan pendaftaran pengaju belum diaktifkan.
-- Tidak ada pembayaran yang diproses di dalam website. Pembelian nantinya diarahkan ke marketplace atau WhatsApp.
+- Formulir kontribusi publik dan pelacakan pengajuan belum diaktifkan; alur tersebut membutuhkan desain otorisasi dan perlindungan data tersendiri.
+- Tidak ada pembayaran yang diproses di dalam website. Pembelian diarahkan ke marketplace atau WhatsApp jika data pemesanan tersedia.
 
 ## Struktur proyek
 
     .
     ├── index.html
+    ├── books.html
+    ├── journals.html
+    ├── merchandise.html
     ├── styles.css
-    ├── app.js
+    ├── creative.css
+    ├── site.js
+    ├── home.js
+    ├── catalog-page.js
     ├── supabase-config.js
     ├── admin.html
     ├── admin.css
     ├── admin.js
     ├── backend-check.html
     ├── backend-check.js
+    ├── wrangler.jsonc
+    ├── .assetsignore
     ├── README.md
     └── supabase/
         ├── schema.sql
@@ -33,6 +42,15 @@ Repository ini berisi **prototipe front-end** dan rancangan database awal.
             └── security_policies_test.sql
 
 ## Arah fitur
+
+### Antarmuka publik yang sudah tersedia
+
+- Header memisahkan menu **Toko Buku**, **Jurnal**, dan **Merchandise** ke halaman masing-masing.
+- Beranda berisi pengenalan platform, pintu masuk ke tiga katalog, sorotan buku yang diterbitkan, serta alur kurasi.
+- `site.js` menangani navigasi responsif, loader, indikator progres scroll, dan animasi reveal.
+- `home.js` memuat sorotan buku terbit dari Supabase.
+- `catalog-page.js` dipakai oleh tiga halaman katalog dan memuat detail berdasarkan jenis koleksi.
+- `creative.css` menampung identitas visual dan animasi baru; `styles.css` dipertahankan untuk gaya lama/admin yang belum dimigrasikan.
 
 ### Fase 1 — Katalog publik
 
