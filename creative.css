@@ -920,3 +920,10 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
   0%,100%{transform:translate(-30px,15px) rotate(-8deg)}
   50%{transform:translate(-30px,7px) rotate(-5deg)}
 }
+
+/* Final contrast pass for small labels on light surfaces. */
+.cu-brand-copy small{color:#65717d}
+.cu-search-box input::placeholder{color:#5e6a77}
+.cu-catalog-badge{color:#73572f}
+.cu-space-bottom small{color:#596979}
+.cu-catalog-intro>p{color:#5f6d7a}
