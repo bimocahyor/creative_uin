@@ -271,3 +271,135 @@ button { cursor: pointer; }
   .visual-art { width: 118px; height: 158px; }
   .collection-tabs { gap: 17px; }
 }
+
+/* Phase 1 refinements: accessible focus, richer detail content and purchasing states. */
+:focus-visible {
+  outline: 3px solid rgba(174, 140, 82, .8);
+  outline-offset: 3px;
+}
+.tab-count {
+  font-family: var(--serif);
+  font-size: 9px;
+}
+.card-bottom {
+  flex-wrap: wrap;
+}
+.card-price {
+  margin-left: auto;
+  color: #8f754d;
+  font-size: 9px;
+  font-weight: 800;
+}
+.detail-dialog {
+  overflow-y: auto;
+}
+.detail-layout {
+  align-items: stretch;
+}
+.detail-art {
+  align-self: stretch;
+}
+.detail-art .visual-art {
+  flex: 0 0 auto;
+}
+.detail-art-merch {
+  min-height: 270px;
+}
+.detail-art-merch .visual-product {
+  color: #233448;
+  font-size: 108px;
+  filter: drop-shadow(7px 10px 7px rgba(0,0,0,.13));
+}
+.detail-copy {
+  min-width: 0;
+}
+.detail-copy > .section-index {
+  display: inline-flex;
+}
+.detail-copy h2 {
+  overflow-wrap: anywhere;
+}
+.detail-price {
+  margin: 2px 0 15px;
+  color: #92764b;
+  font: 700 20px var(--serif);
+}
+.detail-section {
+  margin: 18px 0;
+}
+.detail-section h3 {
+  margin: 0 0 7px;
+  color: #27394a;
+  font: 600 16px var(--serif);
+}
+.detail-section p {
+  margin: 0;
+  white-space: pre-line;
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 20px 0 13px;
+}
+.detail-action {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 13px;
+  font-size: 10px;
+  font-weight: 750;
+}
+.primary-action {
+  background: var(--navy);
+  color: white;
+  border: 1px solid var(--navy);
+}
+.primary-action:hover {
+  background: #263e56;
+  border-color: #263e56;
+}
+.disabled-action {
+  background: #eeece6;
+  color: #88877f;
+  border: 1px solid #e0ddd5;
+  cursor: not-allowed;
+}
+.detail-notice {
+  margin-top: 12px;
+}
+.collection-grid[hidden],
+.empty-state[hidden] {
+  display: none !important;
+}
+@media (max-width: 680px) {
+  .detail-art {
+    min-height: 220px;
+  }
+  .detail-art-merch {
+    min-height: 180px;
+  }
+  .detail-art-merch .visual-product {
+    font-size: 88px;
+  }
+  .detail-copy {
+    padding-top: 25px;
+  }
+  .detail-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .detail-action {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
