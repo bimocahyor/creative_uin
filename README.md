@@ -24,6 +24,8 @@ Repository ini berisi **prototipe front-end** dan rancangan database awal.
     ├── admin.html
     ├── admin.css
     ├── admin.js
+    ├── backend-check.html
+    ├── backend-check.js
     ├── README.md
     └── supabase/
         ├── schema.sql
@@ -74,7 +76,7 @@ GitHub tetap dipakai untuk source code. Untuk situs yang memuat katalog penjuala
 
 ## Portal pengelola
 
-Halaman admin tersedia pada `admin.html`. Portal menggunakan Supabase Auth melalui email/kata sandi dan tidak menyediakan pendaftaran akun terbuka. Peran akun dibaca dari tabel `staff_roles`; RLS di database tetap menjadi pengaman utama.
+Halaman admin tersedia pada `admin.html`. Portal menggunakan Supabase Auth melalui email/kata sandi dan tidak menyediakan pendaftaran akun terbuka. Halaman `backend-check.html` menguji koneksi baca ke tabel-tabel publik tanpa menampilkan key atau isi koleksi. Peran akun dibaca dari tabel `staff_roles`; RLS di database tetap menjadi pengaman utama.
 
 - `super_admin`: akses seluruh katalog dan peninjauan pengajuan.
 - `book_editor`: mengelola buku dan membaca pengajuan.
