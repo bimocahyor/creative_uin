@@ -514,7 +514,14 @@ loginForm.addEventListener("submit", async event => {
     await verifyAndEnter(data.user);
     setLoginMessage("");
   } catch (error) {
-    setLoginMessage(error.message || "Login gagal. Periksa email dan kata sandi.");
+    const message = String(error?.message || "");
+    const isNetworkFailure = error?.name === "AuthRetryableFetchError" ||
+      (error?.status === 0 && /fetch|network/i.test(message)) ||
+      (error instanceof TypeError && /fetch|network/i.test(message));
+
+    setLoginMessage(isNetworkFailure
+      ? "Browser tidak menerima respons dari layanan Auth Supabase. Buka backend-check.html dan periksa baris Layanan autentikasi (Auth / GoTrue)."
+      : (message || "Login gagal. Periksa email dan kata sandi."));
   } finally {
     loginButton.disabled = false;
   }
