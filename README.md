@@ -9,7 +9,9 @@ Repository ini berisi **prototipe front-end** dan rancangan database awal.
 - Katalog buku, direktori jurnal, dan merchandise sudah memiliki tampilan awal.
 - Pencarian, filter kategori, navigasi mobile, dan dialog detail berjalan menggunakan data simulasi di `app.js`.
 - Data pada prototipe **bukan daftar buku, jurnal, dosen, maupun produk resmi**.
-- Backend Supabase, autentikasi admin, unggah media, formulir kontribusi, dan jalur pemesanan belum dihubungkan.
+- Koneksi baca katalog Supabase dan portal admin sudah disiapkan, tetapi baru aktif setelah proyek Supabase dikonfigurasi dan skema SQL dijalankan.
+- Portal admin mendukung login email/kata sandi, hak akses per peran, CRUD buku/jurnal/merchandise, unggah foto, dan peninjauan pengajuan.
+- Formulir kontribusi publik dan pendaftaran pengaju belum diaktifkan.
 - Tidak ada pembayaran yang diproses di dalam website. Pembelian nantinya diarahkan ke marketplace atau WhatsApp.
 
 ## Struktur proyek
@@ -18,6 +20,10 @@ Repository ini berisi **prototipe front-end** dan rancangan database awal.
     ├── index.html
     ├── styles.css
     ├── app.js
+    ├── supabase-config.js
+    ├── admin.html
+    ├── admin.css
+    ├── admin.js
     ├── README.md
     └── supabase/
         └── schema.sql
@@ -93,9 +99,14 @@ Buka `index.html` di browser, atau jalankan server statis lokal dari folder proy
    ```
 
 5. Buat akun editor berikutnya dan tetapkan perannya melalui SQL Editor.
-6. Integrasikan URL proyek dan public anon key Supabase ke front-end setelah kebijakan Row Level Security diperiksa.
+6. Buka `supabase-config.js`, lalu isi `url` dan `publishableKey` dari Project Settings → API Keys / Connect. Publishable key (atau legacy anon key) memang digunakan di browser; jangan gunakan secret/service_role key.
+7. Setelah konfigurasi di-commit dan website di-deploy ulang, katalog publik membaca hanya baris berstatus `published`.
+8. Buka `/admin.html`, lalu masuk dengan akun pengelola.
+9. Akun pengelola harus dibuat oleh pemilik proyek melalui Supabase Dashboard / Authentication. Tidak tersedia pendaftaran admin dari halaman publik.
+10. Menu yang terlihat bergantung pada `staff_roles.role`: `super_admin`, `book_editor`, `journal_editor`, `merch_editor`, atau `content_editor`.
+11. Editor dapat menambah, mengubah, menghapus, dan menerbitkan konten sesuai perannya. Unggah foto hanya menerima JPG, PNG, atau WebP hingga 5 MB.
 
-**Keamanan:** public anon key boleh digunakan pada browser hanya dengan RLS aktif dan diuji. Jangan pernah memasukkan `service_role` key, password database, atau secret lain ke JavaScript, HTML, maupun repository publik.
+**Keamanan:** public publishable/anon key boleh digunakan pada browser dengan RLS aktif dan kebijakan yang tepat. Portal admin melakukan login melalui Supabase Auth, lalu memeriksa peran di `staff_roles`. Proteksi utama tetap berada di database melalui RLS, bukan sekadar menyembunyikan tombol pada halaman admin. Jangan pernah memasukkan secret/service_role key, password database, atau secret lain ke JavaScript, HTML, maupun repository publik.
 
 ## Kebijakan data dan hak cipta
 
