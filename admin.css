@@ -207,3 +207,100 @@ a { color: inherit; }
   .diag-result { grid-column: 2; }
   .diagnostic-footer { align-items: flex-start; flex-direction: column; }
 }
+
+/* CREATIVE UIN admin — readable text and reliable small-screen layout */
+:root{
+  --admin-readable:#26394b;
+  --admin-muted-readable:#65727f;
+  --admin-accent-readable:#765d35;
+}
+.eyebrow,.section-kicker{color:var(--admin-accent-readable)}
+.muted,.login-footnote,.security-note,.resource-toolbar span,
+.panel-heading span,.record-row span,.no-records,.form-field .field-hint,
+.upload-field small,.submission-meta,.diagnostic-top p,
+.diagnostic-row small,.diagnostic-footer>span,.diagnostic-privacy{
+  color:var(--admin-muted-readable);
+}
+.user-data small,.side-caption{color:#bdc7d0}
+.side-item{color:#c3ccd5}
+.side-item:hover,.side-item.active{color:#fff}
+.admin-footer{color:#687683}
+.config-notice p{color:#655b49}
+.status-chip{color:#625c50}
+.status-chip.published{color:#3f6948}
+.login-card label,.form-field label,.upload-field label{color:#405164}
+.form-field .field-control,.login-card input{min-width:0;max-width:100%;color:var(--admin-readable)}
+.submission-controls select,.submission-controls textarea{min-width:0;max-width:100%;color:var(--admin-readable)}
+.record-row strong,.submission-card h3{overflow-wrap:anywhere}
+.user-data,.workspace,.resource-layout,.record-panel,.editor-panel{min-width:0}
+.primary-button{color:#fff;-webkit-text-fill-color:#fff}
+.secondary-button{color:#35485b;-webkit-text-fill-color:#35485b}
+.delete-button{color:#923d37;-webkit-text-fill-color:#923d37}
+.logout-button{color:#465768;-webkit-text-fill-color:#465768}
+.form-message{color:#983d36}
+.workspace-message.success{color:#356b4c}
+
+@media(max-width:720px){
+  .admin-header{
+    width:100%;height:auto;min-height:66px;padding:11px 15px;
+    gap:9px 12px;flex-wrap:wrap;
+  }
+  .admin-brand{min-width:0;flex:1 1 165px;gap:9px}
+  .admin-brand .brand-mark{flex:0 0 37px;width:37px;height:37px}
+  .admin-brand>span:last-child{min-width:0}
+  .admin-brand strong,.admin-brand small{
+    max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .admin-brand strong{font-size:11px;letter-spacing:.1em}
+  .admin-brand small{font-size:7px;letter-spacing:.09em}
+  .back-link{flex:0 1 auto;max-width:145px;text-align:right;font-size:9px;overflow-wrap:anywhere}
+  .admin-main{width:100%;min-width:0;padding:23px 15px 42px}
+  .login-layout,.login-intro,.login-card,.dashboard,.sidebar,.workspace{min-width:0}
+  .login-intro h1{font-size:clamp(36px,10vw,43px);overflow-wrap:anywhere}
+  .login-intro>p{font-size:12px}
+  .login-card{padding:24px 18px}
+  .dashboard{gap:15px}
+  .sidebar{width:100%;overflow:hidden;padding:12px}
+  .side-nav{width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;scrollbar-width:thin}
+  .side-item{min-height:42px;flex:0 0 auto;white-space:nowrap}
+  .user-data strong{max-width:min(62vw,260px);overflow:hidden;text-overflow:ellipsis}
+  .workspace-top{align-items:flex-start;flex-wrap:wrap;gap:12px}
+  .workspace-top>div{min-width:0;flex:1 1 170px}
+  .workspace-top h1{font-size:26px;overflow-wrap:anywhere}
+  .logout-button{flex:0 0 auto}
+  .resource-toolbar{align-items:flex-start;flex-wrap:wrap}
+  .resource-toolbar>div{min-width:0;flex:1 1 150px}
+  .resource-toolbar>div span{line-height:1.5}
+  .primary-button.compact{min-height:40px;padding:7px 11px;white-space:normal}
+  .resource-layout{grid-template-columns:minmax(0,1fr);min-width:0}
+  .record-panel,.editor-panel{min-width:0;width:100%}
+  .panel-heading{align-items:flex-start;flex-wrap:wrap}
+  .panel-heading span{max-width:100%;text-align:left;overflow-wrap:anywhere}
+  .record-list{max-height:280px;overflow:auto}
+  .record-row{min-width:0}
+  .record-row strong,.record-row span{overflow-wrap:anywhere}
+  .dynamic-fields{grid-template-columns:minmax(0,1fr)}
+  .form-field.full-width{grid-column:auto}
+  .editor-panel form{min-width:0;padding:15px 13px}
+  .field-control{width:100%;min-width:0;max-width:100%}
+  .upload-field{min-width:0}
+  .upload-field input{width:100%;min-width:0}
+  .editor-actions{min-width:0}
+  .editor-actions>*{min-width:0;max-width:100%}
+  .submission-card{min-width:0;overflow-wrap:anywhere}
+  .submission-controls select{max-width:100%;flex:1 1 150px}
+  .submission-controls textarea{width:100%;min-width:0}
+  .admin-footer{width:100%;min-width:0;line-height:1.6}
+}
+@media(max-width:380px){
+  .admin-header{padding-inline:12px}
+  .back-link{font-size:8px;max-width:125px}
+  .admin-main{padding-inline:12px}
+  .login-card{padding-inline:15px}
+  .resource-toolbar{gap:10px}
+  .resource-toolbar .primary-button{max-width:100%}
+  .editor-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .editor-actions>*{width:100%}
+  .diagnostic-panel{padding:15px 12px}
+}
+
