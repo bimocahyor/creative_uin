@@ -35,13 +35,17 @@ function renderRows(rows) {
 
 async function runChecks() {
   runButton.disabled = true;
+  copyButton.disabled = true;
   configError.hidden = true;
+  const startedAt = new Date();
+  checkedAt.textContent = "Dimulai: " + startedAt.toLocaleString("id-ID");
   latestResults = [];
 
   const pending = [
     {name:"Supabase SDK",detail:"Memeriksa library Supabase JS.",status:"pending",label:"MEMERIKSA"},
     {name:"Konfigurasi proyek",detail:"Memeriksa URL dan publishable key.",status:"pending",label:"MEMERIKSA"}
   ];
+  latestResults = pending.slice();
   renderRows(pending);
   overallTitle.textContent = "Pemeriksaan berlangsung…";
   overallDescription.textContent = "Menghubungkan halaman ini ke Supabase.";
@@ -57,6 +61,7 @@ async function runChecks() {
     overallDescription.textContent = "Supabase JavaScript tidak berhasil dimuat.";
     runButton.disabled = false;
     checkedAt.textContent = "Diperiksa: " + new Date().toLocaleString("id-ID");
+    copyButton.disabled = false;
     return;
   }
 
@@ -72,6 +77,7 @@ async function runChecks() {
     overallDescription.textContent = "Isi supabase-config.js sebelum menguji tabel.";
     runButton.disabled = false;
     checkedAt.textContent = "Diperiksa: " + new Date().toLocaleString("id-ID");
+    copyButton.disabled = false;
     return;
   }
 
@@ -79,11 +85,30 @@ async function runChecks() {
     {name:"Supabase SDK",detail:"Library berhasil dimuat.",status:"success",label:"OK"},
     {name:"Konfigurasi proyek",detail:"URL dan publishable key ditemukan.",status:"success",label:"OK"}
   ];
+  latestResults = rows.slice();
   renderRows(rows);
 
-  const client = window.supabase.createClient(CONFIG.url, CONFIG.publishableKey, {
-    auth: { persistSession: false, autoRefreshToken: false }
-  });
+  let client;
+  try {
+    client = window.supabase.createClient(CONFIG.url, CONFIG.publishableKey, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+  } catch (error) {
+    const failed = {
+      name: "Inisialisasi Supabase",
+      detail: error.message || "Client Supabase tidak dapat dibuat.",
+      status: "error",
+      label: "GAGAL"
+    };
+    latestResults = rows.concat([failed]);
+    renderRows(latestResults);
+    overallTitle.textContent = "Inisialisasi Supabase gagal";
+    overallDescription.textContent = failed.detail;
+    checkedAt.textContent = "Diperiksa: " + new Date().toLocaleString("id-ID");
+    runButton.disabled = false;
+    copyButton.disabled = false;
+    return;
+  }
 
   let authHealthOutcome;
   try {
@@ -128,6 +153,9 @@ async function runChecks() {
       label: error.name === "AbortError" ? "TIMEOUT" : "GAGAL"
     };
   }
+
+  latestResults = rows.concat([authHealthOutcome]);
+  renderRows(latestResults);
 
   let authPostOutcome;
   try {
@@ -190,6 +218,9 @@ async function runChecks() {
     };
   }
 
+  latestResults = rows.concat([authHealthOutcome, authPostOutcome]);
+  renderRows(latestResults);
+
   const outcomes = await Promise.all(TABLES.map(async ([table, label]) => {
     try {
       const { data, error } = await client.from(table).select("id").limit(1);
@@ -231,6 +262,7 @@ async function runChecks() {
   }
   checkedAt.textContent = "Diperiksa: " + new Date().toLocaleString("id-ID");
   runButton.disabled = false;
+  copyButton.disabled = false;
 }
 
 runButton.addEventListener("click", runChecks);
