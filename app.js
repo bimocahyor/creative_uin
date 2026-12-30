@@ -536,7 +536,8 @@ function mapMerchandiseRow(row) {
       ["Kategori", row.category || "Lainnya"],
       ["Harga", row.price == null ? "Belum dicantumkan" : formatPrice(row.price)],
       ["Jumlah stok", row.stock_quantity == null ? "Tidak dicantumkan" : row.stock_quantity],
-      ["Ukuran", Array.isArray(row.size_options) && row.size_options.length ? row.size_options.join(", ") : "Tidak tersedia"]
+      ["Ukuran", Array.isArray(row.size_options) && row.size_options.length ? row.size_options.join(", ") : "Tidak tersedia"],
+      ["Warna", Array.isArray(row.color_options) && row.color_options.length ? row.color_options.join(", ") : "Tidak tersedia"]
     ]
   };
 }
