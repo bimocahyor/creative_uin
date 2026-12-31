@@ -8,14 +8,9 @@
   const year = document.getElementById("currentYear");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function hideLoader() {
-    if (!loader) return;
-    loader.classList.add("is-hidden");
-    window.setTimeout(() => loader.remove(), 800);
-  }
-  if (document.readyState === "complete") window.setTimeout(hideLoader, 220);
-  else window.addEventListener("load", () => window.setTimeout(hideLoader, 260), { once: true });
-  window.setTimeout(hideLoader, 4200);
+  // The route transition is now the loading/reveal experience.
+  // Remove the old standalone spinner so two overlays never animate together.
+  if (loader) loader.remove();
 
   if (year) year.textContent = String(new Date().getFullYear());
 
@@ -179,8 +174,15 @@
     overlay.setAttribute("aria-hidden", "true");
     overlay.style.setProperty("--cu-transition-x", x.toFixed(2) + "%");
     overlay.style.setProperty("--cu-transition-y", y.toFixed(2) + "%");
+    const originX = window.innerWidth * x / 100;
+    const originY = window.innerHeight * y / 100;
+    const farX = Math.max(originX, window.innerWidth - originX);
+    const farY = Math.max(originY, window.innerHeight - originY);
+    const diameter = Math.ceil(Math.hypot(farX, farY) * 2 + 32);
+    overlay.style.setProperty("--cu-transition-size", diameter + "px");
 
     overlay.innerHTML =
+      '<div class="cu-transition-orb"></div>' +
       '<div class="cu-transition-visual">' +
         '<div class="cu-transition-book-spread">' +
           '<span class="cu-transition-page cu-transition-page-left"><small>CREATIVE UIN / LITERASI</small><strong>IDEAS<br>IN MOTION.</strong><i></i><b>RUANG KARYA & PENGETAHUAN</b></span>' +
@@ -194,12 +196,11 @@
 
     document.body.appendChild(overlay);
     document.documentElement.classList.add("cu-transitioning");
-    if (loader) hideLoader();
 
     window.setTimeout(() => {
       overlay.remove();
       document.documentElement.classList.remove("cu-transitioning");
-    }, 950);
+    }, 1500);
   }
 
   function playStoredTransition() {
