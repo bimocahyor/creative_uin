@@ -189,13 +189,18 @@
         '<div class="cu-transition-home-mark">C<span>U</span><small>CREATIVE UIN</small></div>' +
       '</div>';
 
-    document.body.appendChild(overlay);
+    // Reveal the destination beneath the transition instead of removing
+    // the overlay abruptly at the final frame.
+    const transitionDuration = 2000;
+    document.body.classList.add("cu-route-entering");
     document.documentElement.classList.add("cu-transitioning");
+    document.body.appendChild(overlay);
 
     window.setTimeout(() => {
       overlay.remove();
+      document.body.classList.remove("cu-route-entering");
       document.documentElement.classList.remove("cu-transitioning");
-    }, 1500);
+    }, transitionDuration + 60);
   }
 
   function playStoredTransition() {
