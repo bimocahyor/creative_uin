@@ -199,7 +199,7 @@
     window.setTimeout(() => {
       overlay.remove();
       document.documentElement.classList.remove("cu-transitioning");
-    }, 1120);
+    }, 950);
   }
 
   function playStoredTransition() {
