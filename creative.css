@@ -956,9 +956,9 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
 }
 .cu-transition-book-spread{
   position:relative;
-  width:min(86vw,940px);
-  height:min(58vh,570px);
-  min-height:300px;
+  width:100vw;
+  height:100svh;
+  min-height:0;
   display:grid;
   grid-template-columns:1fr 1fr;
   perspective:1600px;
@@ -1026,8 +1026,8 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
 .cu-transition-journal-sheet{
   display:none;
   position:relative;
-  width:min(50vw,440px);
-  height:min(66vh,590px);
+  width:100vw;
+  height:100svh;
   padding:clamp(24px,4vw,48px);
   flex-direction:column;
   justify-content:space-between;
@@ -1177,12 +1177,12 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
   .cu-transition-book-single{
     display:flex;
     position:relative;
-    width:min(84vw,390px);
-    height:min(76svh,680px);
+    width:100vw;
+    height:100svh;
     flex-direction:column;
     justify-content:space-between;
     padding:clamp(23px,7vw,36px);
-    border-radius:5px 14px 14px 5px;
+    border-radius:0;
     border-left:8px solid #c2a36b;
     background:linear-gradient(145deg,#fbf7ed,#e5dbc8);
     color:#20364a;
@@ -1195,7 +1195,7 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
   .cu-route-transition--from-left .cu-transition-book-single{transform-origin:left center}
   .cu-route-transition--from-right .cu-transition-book-single{transform-origin:right center}
   .cu-transition-journal-sheet{
-    width:82vw;height:72svh;max-height:620px;padding:26px 23px;
+    width:100vw;height:100svh;max-height:none;padding:30px 26px;
   }
   .cu-transition-journal-sheet strong{font-size:clamp(30px,8vw,42px)}
   .cu-transition-product{width:62vw;height:42svh;min-height:250px}
@@ -1262,5 +1262,27 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
 @keyframes cuMobileBookClose{
   0%{transform:scaleX(1) scaleY(1);opacity:1}
   100%{transform:scaleX(.035) scaleY(.88);opacity:.3}
+}
+
+/* Full-screen book and journal surfaces make the opening feel immersive. */
+.cu-transition-page{border-radius:0!important;padding:clamp(28px,8vw,112px)}
+.cu-transition-page-left:after{right:0;width:34px;background:linear-gradient(90deg,transparent,rgba(25,37,49,.13))}
+.cu-transition-page-right:after{left:0;right:auto;width:34px;background:linear-gradient(90deg,rgba(25,37,49,.13),transparent)}
+.cu-transition-book-spread:after{
+  content:"";
+  position:absolute;z-index:3;top:0;bottom:0;left:50%;width:3px;
+  background:linear-gradient(90deg,rgba(39,48,56,.03),rgba(39,48,56,.23),rgba(255,255,255,.36));
+  box-shadow:0 0 22px rgba(31,43,55,.13);
+  pointer-events:none;
+}
+.cu-transition-journal-sheet{
+  border-radius:0;
+  padding:clamp(30px,9vw,120px);
+  box-shadow:inset 10px 0 0 rgba(178,151,101,.42);
+}
+@media(max-width:620px){
+  .cu-transition-book-single{padding:clamp(26px,8vw,46px)}
+  .cu-transition-book-single{border-radius:0}
+  .cu-transition-journal-sheet{padding:32px 25px}
 }
 
