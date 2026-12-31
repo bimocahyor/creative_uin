@@ -1286,3 +1286,13 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
   .cu-transition-journal-sheet{padding:32px 25px}
 }
 
+/* Graceful viewport-unit fallback and compositor hints for the temporary overlay. */
+.cu-route-transition{will-change:clip-path,opacity}
+.cu-transition-page{backface-visibility:hidden}
+.cu-transition-book-spread{height:100vh;height:100svh}
+.cu-transition-journal-sheet{height:100vh;height:100svh}
+@media(max-width:620px){
+  .cu-transition-book-single{height:100vh;height:100svh}
+  .cu-transition-journal-sheet{height:100vh;height:100svh}
+}
+
