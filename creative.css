@@ -1256,7 +1256,14 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
 .cu-body.cu-route-entering>.cu-header,
 .cu-body.cu-route-entering>main,
 .cu-body.cu-route-entering>.cu-footer{
-  animation:cuRouteDestinationBlend 1640ms cubic-bezier(.22,.68,0,1) 300ms both;
+/* Hide destination content until the expanding transition covers the viewport. */
+html.cu-transition-pending .cu-body>.cu-header,
+html.cu-transition-pending .cu-body>main,
+html.cu-transition-pending .cu-body>.cu-footer{
+  visibility:hidden!important;
+}
+.cu-body.cu-route-entering{background:#101d2c}
+  animation:cuRouteDestinationBlend 820ms cubic-bezier(.22,.68,0,1) 1120ms both;
 }
 @keyframes cuTransitionOrbExpand{
   0%{transform:translate3d(-50%,-50%,0) scale(.001);opacity:1}
@@ -1272,10 +1279,10 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
   100%{opacity:0;transform:scale(1.045)}
 }
 @keyframes cuRouteDestinationBlend{
-  0%{opacity:.04}
-  30%{opacity:.16}
-  62%{opacity:.58}
-  82%{opacity:.88}
+  0%{opacity:0}
+  18%{opacity:.035}
+  48%{opacity:.38}
+  78%{opacity:.84}
   100%{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){
