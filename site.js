@@ -154,8 +154,14 @@
   }
 
   function createRouteTransition(details) {
-    if (reducedMotion || !document.body) return;
-    if (document.querySelector(".cu-route-transition")) return;
+    if (reducedMotion || !document.body) {
+      document.documentElement.classList.remove("cu-transition-pending");
+      return;
+    }
+    if (document.querySelector(".cu-route-transition")) {
+      document.documentElement.classList.remove("cu-transition-pending");
+      return;
+    }
 
     const x = Math.max(0, Math.min(100, Number(details.x ?? 50)));
     const y = Math.max(0, Math.min(100, Number(details.y ?? 50)));
@@ -195,6 +201,9 @@
     document.body.classList.add("cu-route-entering");
     document.documentElement.classList.add("cu-transitioning");
     document.body.appendChild(overlay);
+    // The destination is now protected by the transition layer; release
+    // the early-paint guard in the same task.
+    document.documentElement.classList.remove("cu-transition-pending");
 
     window.setTimeout(() => {
       overlay.remove();
@@ -205,7 +214,11 @@
 
   function playStoredTransition() {
     const details = readTransition();
-    if (details) createRouteTransition(details);
+    if (details && !reducedMotion) {
+      // Also covers pages restored from the back/forward cache.
+      document.documentElement.classList.add("cu-transition-pending");
+      createRouteTransition(details);
+    }
   }
 
   // Read on normal navigations and BFCache restores.
