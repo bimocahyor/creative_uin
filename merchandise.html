@@ -6,7 +6,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="creative.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="supabase-config.js" defer></script><script src="site.js" defer></script><script src="catalog-page.js" defer></script>
+  <script>
+try {
+  const raw = sessionStorage.getItem("cu-route-transition-v1");
+  const state = raw ? JSON.parse(raw) : null;
+  const valid = state && ["books", "journals", "merchandise", "home"].includes(state.kind) &&
+    Date.now() - Number(state.at || 0) < 12000 &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (valid) document.documentElement.classList.add("cu-transition-pending");
+} catch (_) {}
+</script>
+  <script src="site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js" defer></script><script src="catalog-page.js" defer></script>
 </head>
 <body class="cu-body" data-catalog="merchandise">
   
