@@ -1,16 +1,11 @@
 (() => {
   "use strict";
-  const loader = document.getElementById("pageLoader");
   const header = document.querySelector(".cu-header");
   const nav = document.getElementById("mainNav");
   const toggle = document.getElementById("menuToggle");
   const progress = document.getElementById("scrollProgress");
   const year = document.getElementById("currentYear");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // The route transition is now the loading/reveal experience.
-  // Remove the old standalone spinner so two overlays never animate together.
-  if (loader) loader.remove();
 
   if (year) year.textContent = String(new Date().getFullYear());
 
