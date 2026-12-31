@@ -1253,9 +1253,6 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
   will-change:opacity,transform;
   animation:cuTransitionVisualBlend 2000ms cubic-bezier(.22,.68,0,1) both;
 }
-.cu-body.cu-route-entering>.cu-header,
-.cu-body.cu-route-entering>main,
-.cu-body.cu-route-entering>.cu-footer{
 /* Hide destination content until the expanding transition covers the viewport. */
 html.cu-transition-pending .cu-body>.cu-header,
 html.cu-transition-pending .cu-body>main,
@@ -1263,6 +1260,9 @@ html.cu-transition-pending .cu-body>.cu-footer{
   visibility:hidden!important;
 }
 .cu-body.cu-route-entering{background:#101d2c}
+.cu-body.cu-route-entering>.cu-header,
+.cu-body.cu-route-entering>main,
+.cu-body.cu-route-entering>.cu-footer{
   animation:cuRouteDestinationBlend 820ms cubic-bezier(.22,.68,0,1) 1120ms both;
 }
 @keyframes cuTransitionOrbExpand{
