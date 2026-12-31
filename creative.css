@@ -1244,3 +1244,45 @@ html{scroll-behavior:smooth;scroll-padding-top:95px}
   .cu-route-transition{display:none!important}
   .cu-body .cu-loader{display:none!important}
 }
+
+/* Seamless hand-off: destination content fades in underneath the transition. */
+.cu-transition-orb{
+  animation:cuTransitionOrbExpand 2000ms cubic-bezier(.2,.72,.22,1) both;
+}
+.cu-transition-visual{
+  will-change:opacity,transform;
+  animation:cuTransitionVisualBlend 2000ms cubic-bezier(.22,.68,0,1) both;
+}
+.cu-body.cu-route-entering>.cu-header,
+.cu-body.cu-route-entering>main,
+.cu-body.cu-route-entering>.cu-footer{
+  animation:cuRouteDestinationBlend 1640ms cubic-bezier(.22,.68,0,1) 300ms both;
+}
+@keyframes cuTransitionOrbExpand{
+  0%{transform:translate3d(-50%,-50%,0) scale(.001);opacity:1}
+  54%{transform:translate3d(-50%,-50%,0) scale(1);opacity:1}
+  64%{transform:translate3d(-50%,-50%,0) scale(1);opacity:1}
+  100%{transform:translate3d(-50%,-50%,0) scale(1.035);opacity:0}
+}
+@keyframes cuTransitionVisualBlend{
+  0%{opacity:1;transform:scale(.99)}
+  56%{opacity:1;transform:scale(1)}
+  72%{opacity:.92;transform:scale(1.012)}
+  88%{opacity:.48;transform:scale(1.03)}
+  100%{opacity:0;transform:scale(1.045)}
+}
+@keyframes cuRouteDestinationBlend{
+  0%{opacity:.04}
+  30%{opacity:.16}
+  62%{opacity:.58}
+  82%{opacity:.88}
+  100%{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .cu-body.cu-route-entering>.cu-header,
+  .cu-body.cu-route-entering>main,
+  .cu-body.cu-route-entering>.cu-footer{
+    animation:none!important;opacity:1!important;
+  }
+}
+
