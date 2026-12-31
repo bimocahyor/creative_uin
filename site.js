@@ -171,9 +171,11 @@
     const y = Math.max(0, Math.min(100, Number(details.y ?? 50)));
     const side = details.side === "left" ? "from-left" :
       details.side === "right" ? "from-right" : "";
+    const direction = details.direction === "back" ? "back" : "forward";
     const overlay = document.createElement("div");
     overlay.className = "cu-route-transition cu-route-transition--" + details.kind +
-      (side ? " cu-route-transition--" + side : "");
+      (side ? " cu-route-transition--" + side : "") +
+      (direction === "back" ? " cu-route-transition--back" : "");
     overlay.setAttribute("aria-hidden", "true");
     overlay.style.setProperty("--cu-transition-x", x.toFixed(2) + "%");
     overlay.style.setProperty("--cu-transition-y", y.toFixed(2) + "%");
@@ -232,11 +234,15 @@
 
     const width = Math.max(1, window.innerWidth);
     const height = Math.max(1, window.innerHeight);
-    const x = Math.max(0, Math.min(100, (event.clientX / width) * 100));
-    const y = Math.max(0, Math.min(100, (event.clientY / height) * 100));
+    const hasPointerOrigin = event.detail !== 0;
+    const x = hasPointerOrigin ? Math.max(0, Math.min(100, (event.clientX / width) * 100)) : 50;
+    const y = hasPointerOrigin ? Math.max(0, Math.min(100, (event.clientY / height) * 100)) : 48;
     const side = x < 50 ? "left" : "right";
+    const currentKind = routeKind(window.location.pathname);
+    const direction = kind === "home" && currentKind && currentKind !== "home" ? "back" : "forward";
+    const visualKind = direction === "back" ? currentKind : kind;
     transitionNavigationStarted = saveTransition({
-      kind, x, y, side, direction: "forward"
+      kind: visualKind || kind, x, y, side, direction
     });
   }, true);
 
@@ -251,11 +257,12 @@
     try { destination = new URL(activation.entry?.url || ""); }
     catch (_) { return; }
     if (destination.origin !== window.location.origin) return;
-    const kind = routeKind(destination.pathname);
-    if (!kind) return;
-
+    const destinationKind = routeKind(destination.pathname);
+    if (!destinationKind) return;
+    const currentKind = routeKind(window.location.pathname);
     saveTransition({
-      kind, x: 50, y: 48, side: "center", direction: "back"
+      kind: currentKind || destinationKind,
+      x: 50, y: 48, side: "center", direction: "back"
     });
   });
 
